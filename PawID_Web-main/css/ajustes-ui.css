@@ -1,0 +1,56 @@
+/* Ajustes compartidos de navegación, perfiles y fichas. */
+.topbar .brand { width: 44px; height: 44px; flex-shrink: 0; background: #fff; overflow: hidden; }
+.brand-logo { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+.admin-brand-mark:has(.brand-logo) { padding: 0; background: #fff; overflow: hidden; }
+.topbar .main-nav { min-width: 0; }
+.topbar .main-nav a { text-decoration: none; white-space: nowrap; }
+.topbar .main-nav a:hover { text-decoration: underline; }
+.topbar a.account-button { display: grid; place-items: center; text-decoration: none; }
+
+#profile-email:disabled, #profile-email:is(:hover, :focus, :focus-visible) { background: #e5e7eb; color: #68717a; border-color: #d5d9de; opacity: 1; cursor: default; outline: none; box-shadow: none; -webkit-text-fill-color: #68717a; }
+#profile-name:not(:disabled), #profile-phone:not(:disabled) { background: #fff; color: #244e47; border: 1px solid #cbd7d1; cursor: text; }
+#profile-name:focus-visible, #profile-phone:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.profile-email-help { margin: -5px 0 3px; color: #718078; font-size: 12px; line-height: 1.5; }
+
+.adoption-card { height: 500px; min-height: 500px; }
+.adoption-card-image { height: 200px; flex-basis: 200px; }
+.adoption-card-body { padding: 16px; }
+.adoption-card-title-row { height: 48px; min-height: 48px; gap: 8px; }
+.adoption-card h2 { font-size: 21px; }
+.adoption-breed { margin-top: 5px; }
+.adoption-age { flex-shrink: 0; }
+.adoption-description { height: 38px; min-height: 38px; max-height: 38px; margin: 10px 0; -webkit-line-clamp: 2; line-clamp: 2; }
+.adoption-card-meta { height: 62px; min-height: 62px; gap: 5px; margin-bottom: 12px; }
+.adoption-view-button { min-height: 44px; flex-shrink: 0; }
+.adoption-owner-actions[aria-hidden="true"] { display: none; }
+.adoption-card:has(.adoption-owner-actions:not([aria-hidden="true"])) { height: 580px; min-height: 580px; }
+.adoption-owner-actions:not([aria-hidden="true"]) { height: 72px; min-height: 72px; margin-top: 10px; }
+
+/* Un mismo marco y margen para fotos verticales, horizontales o sin fotografía. */
+.pet-card-catalog { min-width: 0; padding: 17px; gap: 14px; }
+.pet-photo-large { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; width: 100%; height: 260px; padding: 12px; flex: 0 0 260px; align-self: stretch; background: #e8eeeb; }
+.pet-photo-large img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; object-fit: contain; object-position: center; border-radius: 6px; }
+.photo-previews img { object-fit: contain !important; background: #e8eeeb; }
+/* La foto de la ficha ocupa una fila acotada; los controles tienen su propia fila. */
+#modal-detalle-mascota .adoption-detail-layout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+#detalle-mascota-foto { width: 100%; height: min(460px, 65vh); min-width: 0; min-height: 0; align-self: start; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: #edf2ef; }
+#detalle-mascota-foto > img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; object-fit: cover; object-position: center; }
+#detalle-mascota-foto .pet-carousel-controls { position: static; width: 100%; padding: 10px; background: #edf2ef; }
+#detalle-mascota-foto .pet-carousel-controls span { font-size: 12px; }
+@media (max-width: 900px) {
+  #modal-detalle-mascota .adoption-detail-layout { grid-template-columns: minmax(0, 1fr); }
+  #detalle-mascota-foto { height: min(380px, 52vh); }
+}
+.pet-card-catalog .pet-card-body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.pet-card-catalog .pet-card-heading { overflow-wrap: anywhere; }
+.pet-card-catalog .pet-actions { margin-top: auto; padding-top: 15px; }
+.pet-card-catalog .pet-species-label { display: inline-flex; align-items: center; width: fit-content; padding: 5px 11px; margin-bottom: 7px; border: 1px solid #b8ddcc; border-radius: 999px; background: #dcefe6; color: #155e4c; font-size: 12px; font-weight: 700; line-height: 1.3; letter-spacing: .02em; }
+.security-pending-note { color: #60736a; font-size: 13px; line-height: 1.6; }
+.security-step button:disabled, .security-options button:disabled { opacity: .65; cursor: wait; }
+.security-email-confirmation label { margin-top: 14px; }
+.security-verified { line-height: 1.6; }
+@media (max-width: 620px) {
+  .topbar .brand { width: 42px; height: 42px; }
+  .adoption-card { height: 500px; min-height: 500px; }
+  .adoption-card:has(.adoption-owner-actions:not([aria-hidden="true"])) { height: 580px; min-height: 580px; }
+}
