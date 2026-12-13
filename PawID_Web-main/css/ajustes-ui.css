@@ -8,7 +8,7 @@
 .topbar a.account-button { display: grid; place-items: center; text-decoration: none; }
 
 #profile-email:disabled, #profile-email:is(:hover, :focus, :focus-visible) { background: #e5e7eb; color: #68717a; border-color: #d5d9de; opacity: 1; cursor: default; outline: none; box-shadow: none; -webkit-text-fill-color: #68717a; }
-#profile-name:not(:disabled), #profile-phone:not(:disabled) { background: #fff; color: #244e47; border: 1px solid #cbd7d1; cursor: text; }
+#profile-name:not(:disabled), #profile-phone:not(:disabled) { background: #fff; color: var(--text-primary); border: 1px solid #cbd7d1; cursor: text; }
 #profile-name:focus-visible, #profile-phone:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
 .profile-email-help { margin: -5px 0 3px; color: #718078; font-size: 12px; line-height: 1.5; }
 

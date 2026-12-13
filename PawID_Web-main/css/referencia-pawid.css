@@ -1,0 +1,489 @@
+/* Presentación basada en las referencias de PawID. No cambia datos ni autenticación. */
+body.pawid-visual {
+  --pawid-content-width: 960px;
+  --primary: #007b79; --primary-dark: #00585c; --primary-hover: #006b69;
+  --secondary: #438187; --mint: #b8f4d5; --aqua: #bcebe5;
+  --background: #fff; --surface: #fff; --surface-green: #e5fff1; --surface-aqua: #edfdf9;
+  --text-primary: #00565a; --text-secondary: #24434d; --border: #b7ddd8;
+  --teal: var(--primary); --teal-dark: var(--primary-dark); --ink: var(--text-secondary); --muted: #35545e;
+  --page: var(--background); --line: var(--border); --sage: var(--mint); --sage-soft: var(--surface-green); --sage-strong: #005d54;
+  --danger: #c83142; --danger-hover: #b92535; --radius-lg: 26px; --radius-xl: 28px;
+  --shadow-sm: 0 5px 16px rgba(8, 104, 100, .09); --shadow-md: 0 10px 25px rgba(8, 112, 106, .12);
+  --pawid-teal-gradient: linear-gradient(180deg, #008578, #00746d 72%, #006762);
+  --pawid-mint-gradient: linear-gradient(135deg, #b8ffdb, #89efbf);
+  --pawid-red-gradient: linear-gradient(180deg, #d83a47, #bf283a);
+  font-family: 'Nunito Sans', 'Segoe UI', Arial, sans-serif; font-size: 16px; line-height: 1.5;
+  color: var(--text-secondary); background: var(--background) url('../img/pawid-ondas.svg') center top / cover no-repeat fixed;
+}
+.pawid-visual button, .pawid-visual input, .pawid-visual select, .pawid-visual textarea { font-family: inherit; }
+.pawid-visual .pawid-icon { display: inline-block; flex-shrink: 0; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.pawid-visual h1, .pawid-visual h2, .pawid-visual h3 { font-weight: 900; color: var(--text-primary); letter-spacing: -.025em; }
+.pawid-visual .eyebrow { font-size: 14px; color: var(--primary-dark); font-weight: 800; letter-spacing: .025em; }
+.pawid-visual .topbar { height: 56px; background: linear-gradient(105deg, #006360, #07827d 55%, #006360); box-shadow: 0 2px 8px #005c5a15; }
+.pawid-visual .topbar-inner { width: calc(100% - 48px); max-width: calc(100% - 48px); margin-left: 24px; margin-right: 24px; grid-template-columns: auto minmax(0, 1fr) auto; justify-content: start; gap: 20px; }
+.pawid-visual .topbar .brand { display: flex; align-items: center; gap: 8px; width: auto; height: 36px; background: transparent !important; overflow: visible; border-radius: 0; color: #fff; text-decoration: none; padding-right: 20px; border-right: 1px solid #b6e4df45; }
+.pawid-visual .brand-logo { width: 34px; height: 34px; object-fit: contain; flex-shrink: 0; box-shadow: 0 1px 4px #003f4420; }
+.pawid-visual .brand-wordmark { font-size: 23px; line-height: 1; font-weight: 800; letter-spacing: -.5px; }
+.pawid-visual .main-nav { gap: 6px; min-width: 0; width: max-content; max-width: 100%; justify-content: flex-start; }
+.pawid-visual .nav-separator { display: none; }
+.pawid-visual .topbar .nav-link { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 7px 12px; border-radius: 999px; color: #fff; font-size: 14px; line-height: 1.3; font-weight: 700; white-space: nowrap; text-decoration: none !important; transition: background .2s, box-shadow .2s; }
+.pawid-visual .nav-link .pawid-icon { width: 19px; height: 19px; }
+.pawid-visual .topbar .nav-link:not(.active):hover { background: #ffffff19; }
+.pawid-visual .topbar .nav-link.active { background: var(--pawid-mint-gradient); color: #004d48; box-shadow: inset 0 1px 0 #ffffffb0; }
+.pawid-visual .topbar :focus-visible { outline: 2px solid #c1ffe5; outline-color: #c1ffe5 !important; outline-offset: 3px; }
+.pawid-visual .topbar-actions { gap: 10px; justify-self: end; }
+.pawid-visual .account-button { display: grid; place-items: center; width: 34px; height: 34px; min-width: 34px; padding: 0; font-size: 0; border: 0; background: transparent; }
+.pawid-visual .account-button:not(:has(img))::before { content: ''; display: block; width: 29px; height: 29px; background: url('../img/pawid-usuario.svg') center / contain no-repeat; }
+.pawid-visual .account-button img { width: 29px; height: 29px; border: 2px solid #fff; border-radius: 50%; object-fit: cover; }
+.pawid-visual .account-menu { z-index: 130; top: calc(100% + 14px); min-width: 230px; background: #ffffffed; backdrop-filter: blur(12px); border: 1px solid #fff; border-radius: 18px; box-shadow: var(--shadow-md); }
+.pawid-visual .account-menu button { min-height: 44px; border-radius: 10px; background: transparent; color: var(--primary-dark); }
+.pawid-visual .account-menu button:hover { background: var(--surface-green); }
+.pawid-notifications { position: relative; }
+.pawid-notifications-toggle { position: relative; display: grid; place-items: center; width: 30px; height: 34px; border: 0; background: none; color: #fff; }
+.pawid-notifications-toggle .pawid-icon { width: 21px; height: 21px; }
+.pawid-notification-dot { position: absolute; top: 4px; right: 3px; width: 9px; height: 9px; border-radius: 50%; background: #f594b7; border: 1px solid #ffd7e7; }
+.pawid-notifications-panel { position: absolute; z-index: 130; top: calc(100% + 15px); right: -45px; width: 310px; padding: 20px; color: var(--text-secondary); background: #fffffff2; border: 1px solid #fff; border-radius: 20px; box-shadow: var(--shadow-md); backdrop-filter: blur(12px); }
+.pawid-notifications-panel h2 { font-size: 19px; margin: 0 0 12px; }
+.pawid-notifications-panel p { margin: 0 0 12px; font-size: 14px; }
+.pawid-notifications-panel a { display: block; padding: 10px 0; color: var(--primary-dark); font-size: 14px; font-weight: 800; text-underline-offset: 3px; }
+
+/* Acceso: deja ver las mismas ondas del sitio y conserva el logo oficial a color. */
+.pawid-visual #view-login .auth-screen { background: transparent; }
+/* Acceso, registro y recuperación: lectura cómoda y campos coherentes con los formularios del sitio. */
+.pawid-visual :is(#view-login, #view-registro) :is(.auth-card, .register-card) { width: min(350px, calc(100vw - 40px)); min-width: 0; max-width: 100%; }
+.pawid-visual :is(#view-login, #view-registro) .auth-subtitle { font-size: 15px; line-height: 1.5; }
+.pawid-visual :is(#view-login, #view-registro) .auth-form > label { color: #333; font-size: 14px; font-weight: 800; letter-spacing: .04em; }
+.pawid-visual :is(#view-login, #view-registro, #password-recovery-modal) :is(.auth-form, #password-recovery-form) input { box-sizing: border-box; background: #fff; border: 1px solid #438f79; border-radius: 12px; color: #333; font-size: 16px; font-weight: 600; line-height: 1.5; padding: 14px 16px; }
+.pawid-visual :is(#view-login, #view-registro, #password-recovery-modal) :is(.auth-form, #password-recovery-form) input::placeholder { color: #555; opacity: 1; }
+.pawid-visual :is(#view-login, #view-registro, #password-recovery-modal) :is(.auth-form, #password-recovery-form) input:not(:disabled):hover { background: #fff; border-color: #217f65; }
+.pawid-visual :is(#view-login, #view-registro, #password-recovery-modal) :is(.auth-form, #password-recovery-form) input:focus { background: #fff; border-color: #217f65; outline: 2px solid #25846e; outline-offset: 2px; }
+.pawid-visual :is(#view-login, #view-registro, #password-recovery-modal) .password-field input { padding-right: 48px; }
+.pawid-visual :is(#view-login, #view-registro) :is(.switch-auth, .auth-text-button, .form-message) { font-size: 14px; line-height: 1.5; }
+.pawid-visual :is(#view-login, #view-registro) .switch-auth button { font-size: inherit; }
+
+/* Recuperación: diálogo opaco, campos y mensajes con lectura clara. */
+.pawid-visual #password-recovery-modal .password-recovery-box { background: #fff; border: 1px solid #c7e5d8; }
+.pawid-visual #password-recovery-modal h2 { padding-right: 30px; font-size: clamp(23px, 5vw, 26px); line-height: 1.25; }
+.pawid-visual #password-recovery-modal .modal-description { color: #35545e; font-size: 15px; line-height: 1.5; }
+.pawid-visual #password-recovery-form label:not([hidden]) { display: flex; flex-direction: column; gap: 8px; color: #333; font-size: 14px; font-weight: 800; line-height: 1.5; letter-spacing: .04em; }
+.pawid-visual #password-recovery-form #recovery-new-fields:not([hidden]) { display: flex; flex-direction: column; gap: 14px; }
+.pawid-visual #password-recovery-form .form-message { margin: 0; padding: 10px 12px; font-size: 14px; line-height: 1.5; }
+.pawid-visual #password-recovery-form .modal-description { margin-bottom: 0; }
+
+.pawid-visual #view-registro .register-card h1 { width: 100%; margin: 0; text-align: center; font-size: clamp(28px, 5vw, 34px); line-height: 1.2; }
+.pawid-visual #view-registro .auth-subtitle button { font-size: inherit; }
+
+.pawid-visual #btn-google { background: #fff; }
+.pawid-visual #btn-google .google-logo { display: block; flex-shrink: 0; width: 20px; height: 20px; object-fit: contain; }
+
+.pawid-visual .btn, .pawid-visual .adoption-view-button, .pawid-visual .publication-scope-btn { border-radius: 999px; font-weight: 800; }
+.pawid-visual .btn-green, .pawid-visual .publication-scope-btn.active { color: #fff; background: var(--pawid-teal-gradient); box-shadow: inset 0 1px 1px #caffed65, 0 9px 20px #159d9230; }
+.pawid-visual .btn-green:hover { background: var(--pawid-teal-gradient); filter: brightness(1.05); }
+.pawid-visual .btn-outline { color: var(--primary-dark); background: #fff; border-color: #278a85; box-shadow: inset 0 1px 0 #fff; }
+.pawid-visual [data-delete-pet].btn, .pawid-visual [data-delete-publication].btn { background: var(--pawid-red-gradient); color: #fff; }
+.pawid-visual .modal-box { background: #fffffffa; border-radius: 28px; box-shadow: 0 20px 60px #004c4b30; }
+.pawid-visual .form-message:not(.error), .pawid-visual .success-banner { background: #dff8ec; color: #005c4d; }
+.pawid-visual .section-shell { width: min(var(--pawid-content-width), calc(100% - 40px)); }
+
+/* Fichas de registro y publicación: campos blancos, bordes verdes y texto destacado. */
+.pawid-visual :is(#register-pet-card, #publication-modal) { --pawid-form-border: #438f79; --pawid-form-ink: #333; }
+.pawid-visual #register-pet-card,
+.pawid-visual #publication-modal .publication-modal-box { min-width: 0; padding: 28px; border: 1px solid #c7e5d8; border-radius: 24px; background: #fff; color: var(--pawid-form-ink); box-shadow: var(--shadow-md); }
+.pawid-visual #register-pet-card { text-align: left; }
+.pawid-visual #register-pet-card h1 { margin: 8px 0 10px; color: var(--primary-dark); font-size: 30px; line-height: 1.2; }
+.pawid-visual #register-pet-card .eyebrow,
+.pawid-visual #publication-modal h2 { color: var(--pawid-form-ink); }
+.pawid-visual #register-pet-card .auth-subtitle,
+.pawid-visual #publication-modal .modal-description { color: var(--pawid-form-ink); font-size: 15px; line-height: 1.6; font-weight: 600; }
+.pawid-visual #register-pet-card .auth-subtitle { margin: 0 0 24px; }
+.pawid-visual #publication-modal .publication-modal-header { padding-right: 30px; }
+.pawid-visual :is(#formMascota, #publication-form) label { min-width: 0; color: var(--pawid-form-ink); font-size: 14px; font-weight: 800; line-height: 1.5; letter-spacing: .015em; }
+.pawid-visual :is(#formMascota, #publication-form) :is(input:not([type="hidden"]), select, textarea) { box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; min-height: 48px; padding: 13px 16px; border: 1px solid var(--pawid-form-border); border-radius: 12px; background: #fff; color: var(--pawid-form-ink); font-size: 16px; font-weight: 700; line-height: 1.5; }
+.pawid-visual :is(#formMascota, #publication-form) :is(input, textarea)::placeholder { color: var(--pawid-form-ink); opacity: 1; font-weight: 700; }
+.pawid-visual :is(#formMascota, #publication-form) :is(input:not([type="hidden"]), select, textarea):not(:disabled):hover { border-color: #217f65; background: #fff; }
+.pawid-visual :is(#formMascota, #publication-form) :is(input:not([type="hidden"]), select, textarea):focus { border-color: #217f65; outline: 2px solid #25846e; outline-offset: 2px; background: #fff; }
+.pawid-visual :is(#formMascota, #publication-form) :is(input, select, textarea):disabled { opacity: 1; background: #fff; border-color: #7aab9c; color: var(--pawid-form-ink); }
+.pawid-visual :is(#formMascota, #publication-form) textarea { min-height: 116px; resize: vertical; }
+.pawid-visual :is(#formMascota, #publication-form) input[type="file"] { padding: 8px 10px; font-size: 14px; }
+.pawid-visual :is(#formMascota, #publication-form) input[type="file"]::file-selector-button { padding: 8px 12px; margin-right: 10px; border: 0; border-radius: 8px; background: #ddf7e9; color: var(--pawid-form-ink); font-family: inherit; font-size: inherit; font-weight: 800; cursor: pointer; }
+.pawid-visual :is(#formMascota, #publication-form) :is(.field-help, small) { color: var(--pawid-form-ink); font-size: 13px; line-height: 1.5; font-weight: 600; }
+.pawid-visual #formMascota > :is(input, select, textarea) { margin-bottom: 16px; }
+.pawid-visual #publication-form .two-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.pawid-visual #publication-form > button[type="submit"] { margin-top: 6px; }
+@media (max-width: 540px) {
+  .pawid-visual #register-pet-card,
+  .pawid-visual #publication-modal .publication-modal-box { padding: 24px 18px; border-radius: 22px; }
+  .pawid-visual #register-pet-card h1 { font-size: 27px; }
+  .pawid-visual #publication-form .two-cols { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Inicio: composición y tarjetas de las referencias, con toda la información accesible. */
+.pawid-visual .welcome-panel.welcome-information { width: min(var(--pawid-content-width), calc(100% - 40px)); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 28px; padding: 26px 0 18px; min-height: 0; }
+.pawid-visual .welcome-information > div, .pawid-visual .welcome-care { min-width: 0; }
+.pawid-visual .welcome-information h1 { position: relative; font-size: clamp(32px, 2.8vw, 38px); line-height: 1.12; font-weight: 900; margin: 16px 0 14px; max-width: 18ch; text-wrap: balance; }
+.pawid-visual .welcome-information > div > p { color: var(--text-secondary); font-size: 16px; line-height: 1.5; max-width: 48ch; margin-bottom: 20px; }
+.pawid-visual .welcome-guide-link { min-width: 185px; min-height: 46px; font-size: 16px; padding: 11px 22px; justify-content: space-between; }
+.pawid-visual .welcome-care { padding: 22px 24px; border: 2px solid #fff; border-radius: 24px; background: linear-gradient(140deg, #fff 45%, #f2fff8); backdrop-filter: blur(10px); box-shadow: var(--shadow-md); }
+.pawid-visual .care-symbol { display: grid; place-items: center; width: 52px; height: 50px; border-radius: 14px; background: linear-gradient(145deg, #b7f5d1, #97e2c4); color: #005b55; }
+.pawid-visual .care-symbol .pawid-icon { width: 32px; height: 32px; }
+.pawid-visual .welcome-care h2 { font-size: 22px; line-height: 1.2; margin: 11px 0 17px; }
+.pawid-visual .welcome-care ul { gap: 14px; }
+.pawid-visual .welcome-care li { gap: 13px; align-items: flex-start; }
+.pawid-visual .welcome-care li > span { width: 39px; height: 39px; border-radius: 50%; background: #ffffffee; box-shadow: 0 4px 7px #207f7824; color: #005c5f; font-size: 15px; font-weight: 900; }
+.pawid-visual .welcome-care strong { color: #064951; font-size: 16px; line-height: 1.3; font-weight: 900; }
+.pawid-visual .welcome-care li p { color: #24434d; font-size: 15px; line-height: 1.4; margin-top: 2px; }
+.pawid-visual .pet-guides { width: min(var(--pawid-content-width), calc(100% - 40px)); margin: 18px auto 40px; }
+.pawid-visual .pet-guides-heading { max-width: none; margin-bottom: 22px; padding: 0; }
+.pawid-visual .pet-guides-heading h2 { color: var(--text-primary); font-size: 28px; line-height: 1.2; margin: 10px 0; }
+.pawid-visual .pet-guides-heading > p { color: var(--text-secondary); font-size: 16px; line-height: 1.5; }
+.pawid-visual .pet-guides-grid { gap: 22px; align-items: stretch; }
+.pawid-visual .pet-guide { background: #fff; border: 2px solid #fff; border-radius: 26px; box-shadow: var(--shadow-md); }
+.pawid-visual .guide-poster { position: relative; flex: 1; min-height: 0; padding: 24px; }
+.pawid-visual .guide-poster-law { background: linear-gradient(155deg, #087c78, #006269); color: #fff; }
+.pawid-visual .guide-pill { align-self: flex-start; background: #005c65; color: #fff; font-size: 12px; letter-spacing: .015em; padding: 7px 14px; }
+.pawid-visual .guide-poster h3 { font-size: 28px; line-height: 1.12; margin: 17px 0 20px; }
+.pawid-visual .guide-poster-law h3 { color: #fff; }
+.pawid-visual .guide-pillars { gap: 14px; }
+.pawid-visual .guide-pillars li { gap: 16px; }
+.pawid-visual .pillar-number { width: 40px; height: 40px; border-radius: 50%; background: #00626d; color: #fff; font-size: 16px; font-weight: 900; }
+.pawid-visual .guide-pillars strong { font-size: 18px; line-height: 1.2; color: #fff; }
+.pawid-visual .guide-pillars p { font-size: 14px; line-height: 1.45; color: #fff; margin-top: 5px; }
+.pawid-visual .guide-law-intro { margin: 0; color: #e7fffa; font-size: 15px; line-height: 1.5; }
+.pawid-visual .guide-poster-law > h3 { line-height: 1.15; margin: 18px 0 16px; }
+.pawid-visual .guide-poster-law > .guide-pillars { margin: 18px 0 0; gap: 11px; }
+.pawid-visual .guide-poster-law > .guide-pillars li { gap: 12px; padding: 12px; border: 1px solid #ffffff20; border-radius: 14px; background: #004b5940; }
+.pawid-visual .guide-poster-law > .guide-pillars .pillar-number { width: 32px; height: 32px; background: #004d58; font-size: 14px; }
+.pawid-visual .guide-poster-law > .guide-pillars strong { font-size: 16px; line-height: 1.35; }
+.pawid-visual .guide-poster-law > .guide-pillars p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; }
+.pawid-visual .guide-poster-register { background: linear-gradient(145deg, #fff 55%, #effff7); color: var(--text-secondary); }
+.pawid-visual .guide-poster-register .guide-pill { background: linear-gradient(135deg, #ffc3af, #ffa88d); color: #173a48; }
+.pawid-visual .guide-poster-register > h3 { position: relative; z-index: 1; max-width: none; font-size: 28px; line-height: 1.15; margin: 18px 0 16px; }
+.pawid-visual .guide-poster-register > h3 > span { display: block; background: none; color: var(--text-primary); padding: 0; border-radius: 0; line-height: inherit; }
+.pawid-visual .guide-poster-register > h3 > br { display: none; }
+.pawid-visual .guide-poster-law > .guide-pets { display: flex; align-items: center; justify-content: center; min-height: 54px; gap: 14px; margin: 14px 0 0; padding-top: 0; font-size: 34px; line-height: 1.2; letter-spacing: 0; }
+.pawid-visual .guide-poster-register > .register-animals { margin: 14px 0 0; padding-top: 0; gap: 18px; }
+.pawid-visual .guide-poster-register > .register-animals > span { width: 54px; height: 54px; font-size: 36px; background: #ffddc8; }
+.pawid-visual .guide-poster-register > .register-animals > span:first-child { background: #d9ffeb; }
+.pawid-visual .guide-poster-register > .register-steps { display: grid; grid-template-columns: minmax(0, 1fr); list-style: none; margin: 18px 0 0; padding: 0; gap: 11px; background: none; border: 0; }
+.pawid-visual .guide-poster-register > .register-steps > li { display: flex; align-items: flex-start; gap: 12px; padding: 12px; border: 1px solid #cfe8da; border-radius: 14px; background: #f2fcf6; }
+.pawid-visual .guide-poster-register > .register-steps b { display: grid; place-items: center; flex: 0 0 32px; width: 32px; height: 32px; border-radius: 50%; color: #15564b; background: #d4f5e0; font-size: 14px; }
+.pawid-visual .register-steps li > div { min-width: 0; }
+.pawid-visual .register-steps strong { display: block; color: var(--primary-dark); font-size: 16px; line-height: 1.35; }
+.pawid-visual .register-steps p { margin: 4px 0 0; color: #365a50; font-size: 14px; line-height: 1.5; }
+.pawid-visual .register-intro { max-width: 420px; margin: 0; font-size: 15px; line-height: 1.5; }
+/* Ambas guías comparten el espacio entre el encabezado y sus enlaces, sin alturas que recorten contenido. */
+.pawid-visual .guide-poster > :is(.guide-pillars, .register-steps) { flex: 1; grid-auto-rows: 1fr; }
+@media (min-width: 761px) {
+  .pawid-visual .guide-poster > :is(.guide-law-intro, .register-intro) { min-height: 3em; }
+}
+.pawid-visual .guide-register-mark { position: absolute; top: 76px; right: 20px; width: 90px; height: 76px; color: #42b998; opacity: .24; transform: rotate(6deg); pointer-events: none; }
+.pawid-visual .guide-register-mark .pawid-icon { width: 100%; height: 100%; stroke-width: 1; }
+.pawid-visual .guide-more { margin-top: 16px; font-size: 13px; }
+.pawid-visual .guide-more > summary { cursor: pointer; font-size: 13px; font-weight: 800; text-underline-offset: 3px; }
+.pawid-visual .guide-more > summary:hover { text-decoration: underline; }
+.pawid-visual .guide-poster-law .guide-more > summary { color: #fff; }
+.pawid-visual .guide-more-content { padding-top: 22px; }
+.pawid-visual .guide-more .guide-caption { padding: 20px 0 0; background: transparent; }
+.pawid-visual .guide-more .guide-caption h3 { font-size: 23px; }
+.pawid-visual .guide-poster-law .guide-caption :is(h3,p,a,small) { color: #fff; }
+.pawid-visual .guide-direct-link { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 800; color: var(--primary-dark); text-underline-offset: 3px; }
+.pawid-visual .guide-poster-law > .guide-direct-link { color: #fff; }
+
+/* Mis Mascotas: tarjetas compactas, con la fotografía completa y las mismas acciones. */
+.pawid-visual #view-mascotas .section-shell { padding-top: 30px; padding-bottom: 40px; }
+.pawid-visual .split-heading { margin-bottom: 24px; align-items: center; }
+.pawid-visual #view-mascotas .section-heading h1 { display: block; width: fit-content; position: relative; font-size: clamp(30px, 2.8vw, 36px); line-height: 1.1; font-weight: 900; margin: 10px 0 8px; }
+.pawid-visual .welcome-information h1::after, .pawid-visual #view-mascotas h1::after { content: ''; position: absolute; width: 58px; height: 58px; right: -52px; top: -24px; background: url('../img/pawid-destellos.svg') center / contain no-repeat; pointer-events: none; }
+.pawid-visual .welcome-information h1::after { right: 4px; top: -38px; width: 42px; height: 42px; }
+.pawid-visual #view-mascotas .section-heading p { color: #3a5360; font-size: 17px; margin: 0; }
+.pawid-visual #new-pet-link { min-height: 48px; padding: 11px 22px; font-size: 16px; gap: 8px; }
+.pawid-visual .pet-grid { grid-template-columns: repeat(3, minmax(0, 300px)); gap: 22px; align-items: stretch; }
+/* El estado vacío ocupa el ancho del encabezado, también debajo del botón de registro. */
+.pawid-visual #lista-mascotas:has(> .empty-state) { grid-template-columns: minmax(0, 1fr); }
+.pawid-visual #lista-mascotas > .empty-state { grid-column: 1 / -1; min-width: 0; }
+.pawid-visual .pet-card-catalog { padding: 18px; border: 0; border-radius: 22px; background: #fff; box-shadow: var(--shadow-md); gap: 12px; min-height: 0; }
+.pawid-visual .pet-photo-large { width: 100%; height: auto; aspect-ratio: 4 / 3; flex: 0 0 auto; padding: 0; background: #f2f8f6; border-radius: 18px; }
+.pawid-visual .pet-photo-large img { width: 100%; height: 100%; max-height: 100%; object-fit: contain; object-position: center; border-radius: 18px; }
+.pawid-visual .pet-card-catalog .pet-species-label { color: #005c4b; background: var(--pawid-mint-gradient); border: 0; padding: 5px 11px; font-size: 14px; font-weight: 900; gap: 6px; margin-bottom: 0; }
+.pawid-visual .pet-card-catalog h3 { font-size: 26px; line-height: 1.1; margin: 8px 0 5px; }
+.pawid-visual .pet-breed { color: #3d5660; font-size: 16px; line-height: 1.3; margin: 0; }
+.pawid-visual .pet-quick-info { gap: 6px; margin: 12px 0 6px; }
+.pawid-visual .pet-quick-info span { font-size: 12px; font-weight: 800; background: #defbea; color: #00585a; padding: 5px 8px; }
+.pawid-visual .pet-card-catalog .pet-actions { padding-top: 14px; gap: 7px; }
+.pawid-visual .pet-actions .btn { min-width: 0; min-height: 48px; padding: 10px 6px; font-size: 14px; line-height: 1.15; border-radius: 14px; gap: 4px; }
+.pawid-visual .pet-actions .pawid-icon { width: 18px; height: 18px; }
+.pawid-visual .pet-actions [data-view-pet] > span { max-width: 42px; white-space: normal; }
+
+/* Adopciones conserva su lógica y sus acentos menta compartidos. */
+.pawid-visual #view-adopciones .adoption-shell { width: min(var(--pawid-content-width), calc(100% - 40px)); padding-top: 26px; }
+.pawid-visual #view-adopciones .adoption-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 250px; border: 2px solid #fff; border-radius: 24px; background: #fff; box-shadow: var(--shadow-md); backdrop-filter: blur(8px); }
+.pawid-visual #view-adopciones .adoption-hero-copy { min-width: 0; }
+.pawid-visual #view-adopciones .adoption-hero-copy { padding: 24px 30px; background: linear-gradient(125deg, #f4fff9, #dffbec); border-radius: 0; }
+.pawid-visual #view-adopciones .adoption-eyebrow { font-size: 13px; font-weight: 900; letter-spacing: 0; margin-bottom: 16px; }
+.pawid-visual #view-adopciones .adoption-hero h1 { font-size: 36px; line-height: 1.08; max-width: 450px; font-weight: 900; margin-bottom: 12px; }
+.pawid-visual #view-adopciones .adoption-hero-copy > p:not(.adoption-eyebrow) { font-size: 15px; line-height: 1.5; margin-bottom: 16px; }
+.pawid-visual .adoption-hero-note { color: #006159; font-size: 16px; font-weight: 900; }
+.pawid-visual .adoption-hero-note .adoption-icon { width: 24px; height: 24px; }
+.pawid-visual #view-adopciones .adoption-hero-media { padding: 0 12px; background: #fff; }
+.pawid-visual #view-adopciones .adoption-hero-media img { width: min(100%, 260px); height: auto; max-height: none; aspect-ratio: 1; object-fit: contain; object-position: center; transform: none; }
+.pawid-visual #view-adopciones .adoption-discovery { background: #fff; border: 2px solid #fff; border-radius: 24px; padding: 20px 24px; box-shadow: var(--shadow-md); backdrop-filter: blur(8px); }
+.pawid-visual #view-adopciones .adoption-discovery h2 { font-size: 21px; font-weight: 900; margin-bottom: 16px; }
+.pawid-visual #view-adopciones .adoption-discovery h2 .adoption-icon { width: 25px; height: 25px; }
+.pawid-visual #view-adopciones .adoption-filters { gap: 12px 18px; }
+.pawid-visual #view-adopciones .adoption-filters label { font-size: 14px; font-weight: 800; }
+.pawid-visual #view-adopciones .adoption-filters :is(input,select) { font-size: 14px; border-radius: 14px !important; }
+.pawid-visual #view-adopciones .adoption-search-wide input { height: 44px !important; padding-left: 56px !important; }
+.pawid-visual #view-adopciones .adoption-search-wide .filter-search-box > span { left: 20px; }
+.pawid-visual .adoption-species-tabs { gap: 12px; }
+.pawid-visual .adoption-species-tabs button { font-size: 15px; padding: 10px 18px; min-height: 42px; box-shadow: inset 0 0 0 1px #438187, 0 3px 8px #177b740b; }
+.pawid-visual .adoption-species-tabs .adoption-icon { width: 22px; height: 22px; }
+.pawid-visual .adoption-species-tabs button[aria-pressed="true"] { box-shadow: inset 0 1px 0 #fff, 0 5px 12px #4bbf9b30; }
+.pawid-visual #adoption-clear-filters { font-size: 16px; font-weight: 700; }
+.pawid-visual #adoption-apply-filters { min-height: 46px; font-size: 17px; }
+.pawid-visual #view-adopciones .adoption-owner-controls .btn { min-height: 42px; padding: 10px 18px; font-size: 14px; }
+.pawid-visual #view-adopciones #new-adoption { gap: 10px; box-shadow: 0 6px 14px #46c9a039; border-radius: 999px; }
+.pawid-visual #adoption-results-title { font-size: 28px; font-weight: 900; }
+.pawid-visual #adoption-result-count { font-size: 15px; }
+.pawid-visual .adoption-sort select { width: 225px; height: 42px; font-size: 15px; background: #ffffffbf; border-radius: 14px; }
+.pawid-visual #view-adopciones .adoption-card { background: #fff; border-color: #fff; border-radius: 24px; box-shadow: var(--shadow-sm); }
+.pawid-visual #view-adopciones .adoption-card-image { border-radius: 22px 22px 0 0; }
+.pawid-visual #view-adopciones .adoption-view-button { border-radius: 999px; box-shadow: inset 0 1px 0 #ffffffb3; }
+
+/* Hogares temporales: cabecera fotográfica y dos columnas de fichas. */
+.pawid-visual #view-hogares .homes-shell { width: min(var(--pawid-content-width), calc(100% - 40px)); padding: 26px 0 42px; }
+.pawid-visual .home-banner { display: flex; position: relative; min-height: 160px; align-items: flex-start; text-align: left; margin: 0; padding: 0 24px 22px; isolation: isolate; }
+.pawid-visual .home-banner-copy { position: relative; z-index: 2; max-width: 60%; padding-top: 0; }
+.pawid-visual .home-banner .eyebrow { display: inline-flex; align-items: center; gap: 9px; background: linear-gradient(120deg, #b5efd2, #c5f5df); color: #004d43; padding: 7px 17px; border-radius: 999px; font-size: 14px; line-height: 1.2; }
+.pawid-visual .home-banner h1 { font-size: clamp(32px, 3vw, 38px); line-height: 1.1; color: #004f53; margin: 10px 0 9px; font-weight: 900; }
+.pawid-visual .home-banner p { font-size: 14px; line-height: 1.5; color: #173946; margin: 0; }
+.pawid-visual .home-banner-art { position: absolute; z-index: 1; right: 12px; bottom: -13px; width: 360px; height: 185px; pointer-events: none; overflow: clip; }
+.pawid-visual .home-banner-art::before { content: ''; position: absolute; inset: 50px -10px 0 0; border-radius: 45% 55% 35% 65% / 60% 55% 45% 40%; background: #9edfd0a1; transform: rotate(-8deg); }
+.pawid-visual .home-banner-art img { display: block; position: relative; z-index: 2; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+.pawid-visual #view-hogares .toolbar { position: relative; z-index: 3; display: grid; grid-template-columns: 1fr; padding: 16px 24px 20px; gap: 14px; background: #fff; border: 1px solid #fff; border-radius: 24px; box-shadow: var(--shadow-md); margin-bottom: 24px; }
+.pawid-visual #view-hogares .home-filters { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 14px 20px; align-items: end; }
+.pawid-visual #view-hogares .home-filters label { font-size: 14px; color: #163a42; font-weight: 800; }
+.pawid-visual #view-hogares .home-filters label > .pawid-icon { width: 17px; height: 17px; margin-right: 5px; }
+.pawid-visual #view-hogares .home-filters :is(input,select) { background: #fcfefee8 !important; border: 1px solid #9bc6c9 !important; color: #173e48; border-radius: 16px !important; font-size: 14px; }
+.pawid-visual #view-hogares .home-filters .filter-search-box > span { left: 14px; right: auto; display: flex; }
+.pawid-visual #view-hogares .home-filters .filter-search-box input { padding-left: 43px !important; }
+.pawid-visual #home-clear-filters { grid-column: 1 / -1; justify-self: end; min-height: 40px; padding: 9px 14px; border-radius: 14px; font-size: 14px; }
+.pawid-visual #view-hogares .toolbar-actions { justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+.pawid-visual #view-hogares .toolbar-actions .btn { min-height: 42px; font-size: 14px; padding: 10px 14px; gap: 7px; }
+.pawid-visual #new-home { background: linear-gradient(180deg,#198445,#086b36); color: #fff; border: 0; box-shadow: inset 0 1px 0 #a2e5a05e, 0 5px 10px #116a4322; }
+.pawid-visual .homes-list-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 0 3px 17px; }
+.pawid-visual .homes-list-heading h2 { display: flex; gap: 8px; align-items: center; font-size: 20px; font-weight: 950; margin: 0; }
+.pawid-visual .homes-list-heading h2 .pawid-icon { background: #d8f7e6; border-radius: 4px; width: 27px; height: 27px; padding: 3px; }
+.pawid-visual .home-sort select { min-height: 38px; width: 170px; padding: 8px 13px; border: 1px solid #a8cece; border-radius: 14px; background: #ffffffb3; color: #21434a; font-size: 13px; }
+.pawid-visual #temporary-home-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.pawid-visual #temporary-home-list > .empty-state { grid-column: 1 / -1; }
+.pawid-visual .home-card { position: relative; display: flex; align-items: flex-start; gap: 20px; padding: 18px; min-height: 160px; border-radius: 23px; border: 1px solid #e4f1ea; background: #fff; box-shadow: 0 4px 8px #285f6320; }
+.pawid-visual .home-avatar { display: grid; place-items: center; flex: 0 0 68px; width: 68px; height: 68px; border-radius: 50%; color: #fff; background: linear-gradient(145deg,#55bba5,#14817e); box-shadow: inset 0 1px 2px #e3fff799; }
+.pawid-visual .home-avatar .pawid-icon { width: 42px; height: 42px; stroke-width: 1.6; }
+.pawid-visual .home-card-content { min-width: 0; flex: 1; padding-right: 4px; }
+.pawid-visual .home-card-heading { padding-right: 26px; min-height: 0; }
+.pawid-visual .home-card h3 { font-size: 21px; line-height: 1.15; margin: 0 0 4px; font-weight: 950; overflow-wrap: anywhere; }
+.pawid-visual .home-card .status { font-size: 13px; color: #087237; font-weight: 900; line-height: 1.2; }
+.pawid-visual .home-card .status::before { background: #119a48; }
+.pawid-visual .home-card .status.inactive { color: #637579; }
+.pawid-visual .home-card .status.inactive::before { background: #81908f; }
+.pawid-visual .home-card-content > p { font-size: 14px; color: #193e48; line-height: 1.35; margin: 5px 0 7px; }
+.pawid-visual .home-meta { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 8px; }
+.pawid-visual .home-meta .tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; font-size: 11px; line-height: 1.2; border-radius: 999px; color: #004d43; background: #ddf8e9; }
+.pawid-visual .home-meta .tag:nth-child(2) { background: #dcf4ec; }
+.pawid-visual .home-meta .tag:nth-child(3) { background: #dff5f3; }
+.pawid-visual .home-meta .tag { max-width: 100%; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.pawid-visual .home-card-content { min-width: 0; }
+.pawid-visual .home-meta .tag .pawid-icon { width: 14px; height: 14px; stroke-width: 1.8; }
+.pawid-visual .home-actions { gap: 7px; display: flex; flex-wrap: wrap; margin-top: 0; }
+.pawid-visual .home-actions .btn { min-height: 29px; padding: 5px 13px; font-size: 12px; line-height: 1.2; gap: 5px; }
+.pawid-visual .home-actions .btn .pawid-icon { width: 16px; height: 16px; }
+.pawid-visual .home-actions [data-view-home] { border-color: #288b53; color: #006046; background: #ffffffe6; }
+.pawid-visual .home-bookmark { position: absolute; right: 16px; top: 15px; display: grid; place-items: center; width: 28px; height: 29px; border: 0; background: transparent; color: #00604f; padding: 3px; border-radius: 7px; }
+.pawid-visual .home-bookmark[aria-pressed="true"] { background: #b6f5d4; }
+.pawid-visual .home-bookmark[aria-pressed="true"] svg { fill: #3ac391; }
+.pawid-visual .home-card .publication-status { display: none; }
+.pawid-visual #home-status-message:not(.error) { padding: 0; margin: 0 0 12px; font-size: 13px; color: var(--text-secondary); background: transparent; }
+.pawid-visual #home-status-message.pawid-status-quiet { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.pawid-visual .info-banner-inner, .pawid-visual .info-section { width: min(var(--pawid-content-width), calc(100% - 40px)); max-width: none; padding-left: 0; padding-right: 0; }
+.pawid-visual .info-banner-inner { padding-top: 32px; padding-bottom: 40px; gap: 36px; }
+.pawid-visual .info-banner h1 { font-size: clamp(30px, 3.2vw, 40px); }
+.pawid-visual .info-intro { font-size: 16px; }
+.pawid-visual .info-banner-card { padding: 26px; }
+.pawid-visual .info-banner-card h2 { color: #fff; }
+.pawid-visual .info-section { padding-top: 38px; padding-bottom: 38px; }
+.pawid-visual .info-about { gap: 36px; }
+.pawid-visual .info-section h2 { font-size: 27px; }
+
+
+.pawid-filter-label { display: inline-flex; align-items: center; gap: 6px; }
+.pawid-visual .pawid-filter-label .pawid-icon { width: 17px; height: 17px; }
+@media (max-width: 1200px) {
+  .pawid-visual .pet-grid { grid-template-columns: repeat(2, minmax(0, 300px)); }
+  .pawid-visual .topbar-inner { gap: 14px; }
+  .pawid-visual .topbar .brand { padding-right: 18px; }
+  .pawid-visual .topbar .nav-link { padding: 7px 10px; font-size: 14px; gap: 6px; }
+  .pawid-visual .home-banner-copy { max-width: 60%; }
+  .pawid-visual .home-banner p { font-size: 14px; }
+  .pawid-visual .home-banner-art { width: 360px; right: 12px; }
+  .pawid-visual #view-hogares .toolbar { padding: 20px; }
+}
+@media (max-width: 900px) {
+  .pawid-visual .topbar { height: auto; }
+  .pawid-visual .topbar-inner { width: calc(100% - 32px); max-width: none; margin-left: auto; margin-right: auto; grid-template-columns: 1fr auto; padding-top: 6px; gap: 4px 12px; }
+  .pawid-visual .topbar .brand { border-right: 0; padding-right: 0; justify-self: start; }
+  .pawid-visual .main-nav { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; width: 100%; padding-bottom: 6px; }
+  .pawid-visual .topbar-actions { grid-column: 2; grid-row: 1; }
+  .pawid-visual .topbar .nav-link { white-space: normal !important; font-size: 13px; padding: 7px; gap: 6px; }
+  .pawid-visual .nav-link .pawid-icon { width: 18px; height: 18px; }
+  .pawid-visual .welcome-panel.welcome-information { gap: 25px; }
+  .pawid-visual .welcome-information h1 { font-size: 36px; }
+  .pawid-visual .welcome-care { padding: 22px; }
+  .pawid-visual .welcome-care h2 { font-size: 22px; }
+  .pawid-visual .welcome-care li p { font-size: 14px; }
+  .pawid-visual .guide-poster { padding: 24px; }
+  .pawid-visual .guide-poster h3 { font-size: 27px; }
+  .pawid-visual .guide-register-mark { width: 100px; right: 10px; }
+  .pawid-visual .home-banner { min-height: 170px; padding-left: 12px; padding-right: 12px; }
+  .pawid-visual .home-banner h1 { font-size: 35px; }
+  .pawid-visual .home-banner-art { width: 35vw; max-width: 280px; height: 165px; right: 0; }
+  .pawid-visual #view-hogares .home-filters { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .pawid-visual #temporary-home-list { grid-template-columns: minmax(0,1fr); }
+  .pawid-visual #view-adopciones .adoption-hero h1 { font-size: 34px; }
+  .pawid-visual #view-adopciones .adoption-hero-copy { padding: 27px; }
+  .pawid-visual #view-adopciones .adoption-hero-copy > p:not(.adoption-eyebrow) { font-size: 15px; }
+  .pawid-visual #view-adopciones .adoption-discovery { padding: 23px; }
+  .pawid-visual #view-adopciones .adoption-discovery h2 { font-size: 21px; }
+  .pawid-visual .info-banner-inner { gap: 26px; }
+  .pawid-visual .info-about { gap: 20px; }
+}
+@media (max-width: 620px) {
+  body.pawid-visual { background-size: auto 100vh; background-position: center top; }
+  .pawid-visual .topbar-inner { width: calc(100% - 24px); }
+  .pawid-visual .brand-logo { width: 32px; height: 32px; }
+  .pawid-visual .brand-wordmark { font-size: 22px; }
+  .pawid-visual .topbar .nav-link { flex-direction: column; gap: 3px; min-height: 48px; padding: 4px; font-size: 12px; line-height: 1.15; }
+  .pawid-visual .nav-link .pawid-icon { width: 17px; height: 17px; }
+  .pawid-visual .main-nav { gap: 3px; }
+  .pawid-notifications-panel { right: -45px; width: min(310px, calc(100vw - 28px)); }
+  .pawid-visual .welcome-panel.welcome-information { width: calc(100% - 32px); grid-template-columns: 1fr; gap: 24px; padding: 23px 0; }
+  .pawid-visual .welcome-information h1 { font-size: 34px; max-width: 500px; }
+  .pawid-visual .welcome-care { padding: 22px; }
+  .pawid-visual .welcome-information > div > p { font-size: 16px; }
+  .pawid-visual .pet-guides { width: calc(100% - 28px); margin-top: 15px; }
+  .pawid-visual .pet-guides-heading { padding: 0 2px; }
+  .pawid-visual .pet-guides-heading h2 { font-size: 27px; }
+  .pawid-visual .pet-guides-grid { grid-template-columns: 1fr; gap: 22px; }
+  .pawid-visual .guide-poster { padding: 24px; }
+  .pawid-visual .guide-poster h3 { font-size: 27px; }
+  .pawid-visual .section-shell { width: calc(100% - 28px); }
+  .pawid-visual #view-mascotas .section-shell { padding-top: 26px; }
+  .pawid-visual .split-heading { gap: 23px; margin-bottom: 25px; }
+  .pawid-visual #view-mascotas .section-heading h1 { font-size: 32px; }
+  .pawid-visual #view-mascotas h1::after { width: 40px; height: 40px; right: -37px; top: -13px; }
+  .pawid-visual #view-mascotas .section-heading p { font-size: 17px; }
+  .pawid-visual #new-pet-link { width: 100%; min-height: 46px; font-size: 16px; }
+  .pawid-visual .pet-grid { grid-template-columns: minmax(0,300px); justify-content: center; }
+  .pawid-visual .pet-card-catalog { min-height: 0; }
+  .pawid-visual .pet-card-catalog h3 { font-size: 26px; }
+  .pawid-visual .pet-actions .btn { min-height: 48px; padding: 10px 6px; font-size: 14px; gap: 4px; }
+  .pawid-visual .pet-actions .pawid-icon { width: 18px; height: 18px; }
+  .pawid-visual .guide-poster-register > h3 { font-size: 27px; }
+  .pawid-visual .guide-register-mark { top: 68px; width: 76px; height: 64px; opacity: .16; right: 17px; }
+  .pawid-visual #view-adopciones .adoption-shell { width: calc(100% - 28px); padding-top: 20px; }
+  .pawid-visual #view-adopciones .adoption-hero-copy { padding: 20px 16px; }
+  .pawid-visual #view-adopciones .adoption-hero h1 { font-size: 25px; }
+  .pawid-visual #view-adopciones .adoption-eyebrow { font-size: 10px; margin-bottom: 12px; }
+  .pawid-visual #view-adopciones .adoption-hero-copy > p:not(.adoption-eyebrow) { font-size: 13px; }
+  .pawid-visual .adoption-hero-note { font-size: 12px; gap: 5px; }
+  .pawid-visual .adoption-hero-note .adoption-icon { width: 15px; height: 15px; }
+  .pawid-visual #view-adopciones .adoption-discovery { padding: 18px; }
+  .pawid-visual #view-adopciones .adoption-discovery h2 { font-size: 20px; }
+  .pawid-visual #view-adopciones .adoption-filters { gap: 12px; }
+  .pawid-visual .adoption-species-tabs { gap: 6px; }
+  .pawid-visual .adoption-species-tabs button { font-size: 12px; min-height: 38px; padding: 8px 10px; }
+  .pawid-visual .adoption-species-tabs .adoption-icon { width: 17px; height: 17px; }
+  .pawid-visual #view-adopciones .adoption-owner-controls .btn { font-size: 14px; }
+  .pawid-visual #adoption-results-title { font-size: 25px; }
+  .pawid-visual #adoption-result-count { font-size: 14px; }
+  .pawid-visual .adoption-sort select { width: 144px; font-size: 13px; }
+  .pawid-visual #view-hogares .homes-shell { width: calc(100% - 28px); padding-top: 23px; }
+  .pawid-visual .home-banner { padding: 0 6px 135px; min-height: 290px; }
+  .pawid-visual .home-banner-copy { max-width: none; }
+  .pawid-visual .home-banner h1 { font-size: 32px; }
+  .pawid-visual .home-banner p { font-size: 15px; }
+  .pawid-visual .home-banner-art { width: 270px; height: 140px; right: 0; bottom: -9px; }
+  .pawid-visual #view-hogares .toolbar { padding: 19px; }
+  .pawid-visual #view-hogares .home-filters { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
+  .pawid-visual #view-hogares .home-filters .filter-search { grid-column: 1 / -1; }
+  .pawid-visual #view-hogares .toolbar-actions { justify-content: stretch; gap: 10px; }
+  .pawid-visual #view-hogares .toolbar-actions .btn { flex: 1; font-size: 13px; padding: 10px 12px; }
+  .pawid-visual #new-home { flex-basis: 100% !important; }
+  .pawid-visual .homes-list-heading { align-items: flex-start; gap: 10px; }
+  .pawid-visual .homes-list-heading h2 { font-size: 19px; }
+  .pawid-visual .home-sort select { width: 146px; font-size: 12px; }
+  .pawid-visual .home-card { padding: 17px 14px; gap: 12px; }
+  .pawid-visual .home-avatar { width: 52px; height: 52px; flex-basis: 52px; }
+  .pawid-visual .home-avatar .pawid-icon { width: 33px; height: 33px; }
+  .pawid-visual .home-card h3 { font-size: 20px; }
+  .pawid-visual .home-meta .tag { font-size: 11px; padding: 4px 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pawid-visual .nav-link { transition: none; }
+}
+
+/* Hogares: acciones de búsqueda dentro de la ficha y publicaciones debajo. */
+.pawid-visual #view-hogares .home-filters { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.pawid-visual #view-hogares .home-filters .filter-search { grid-column: 1 / -1; }
+.pawid-visual #view-hogares .home-filter-actions { grid-column: 2 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: end; }
+.pawid-visual #home-clear-filters { grid-column: auto; justify-self: start; min-height: 46px; padding: 8px 0; border: 0; background: transparent; color: var(--primary-dark); font-size: 14px; text-align: left; }
+.pawid-visual #home-clear-filters:hover { text-decoration: underline; }
+.pawid-visual #home-apply-filters { min-height: 46px; padding: 10px 16px; gap: 10px; border-radius: 999px; }
+.pawid-visual #view-hogares .home-owner-controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 0 20px; }
+.pawid-visual #view-hogares .home-owner-controls .toolbar-actions { display: flex; justify-content: flex-start; flex-wrap: wrap; gap: 8px; }
+.pawid-visual #view-hogares .home-owner-controls .btn { min-height: 40px; padding: 10px 15px; font-size: 14px; }
+.pawid-visual #view-hogares #new-home { display: inline-flex; gap: 9px; flex-basis: auto !important; background: linear-gradient(135deg,#8FE6BE 0%,#61D5A5 100%); color: #173E32; border: 0; box-shadow: 0 5px 12px #61d5a52b; }
+@media (max-width: 620px) {
+  .pawid-visual #view-hogares .home-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .pawid-visual #view-hogares .home-filter-actions { grid-column: 1 / -1; gap: 13px; }
+  .pawid-visual #view-hogares .home-owner-controls { flex-wrap: wrap; }
+  .pawid-visual #view-hogares .home-owner-controls #new-home { width: 100%; justify-content: center; }
+}
+
+.pawid-visual #view-hogares .home-owner-controls .publication-scope-btn { background: #fff; color: #006269; border: 1px solid #438187; }
+.pawid-visual #view-hogares .home-owner-controls .publication-scope-btn.active { background: var(--pawid-teal-gradient); color: #fff; }
+
+/* Texto uniforme en los campos de búsqueda y filtros. */
+.pawid-visual :is(#view-adopciones .adoption-filters, #view-hogares .home-filters) :is(label, .pawid-filter-label, input, select, option),
+.pawid-visual :is(.adoption-sort, .home-sort) :is(select, option) { color: #000 !important; }
+.pawid-visual :is(#view-adopciones .adoption-filters, #view-hogares .home-filters) :is(input, select) { -webkit-text-fill-color: #000; }
+.pawid-visual :is(#view-adopciones .adoption-filters, #view-hogares .home-filters) input::placeholder { color: #000 !important; opacity: 1; -webkit-text-fill-color: #000; }
+
+.pawid-visual #home-filters-title { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 21px; line-height: 1.4; font-weight: 900; color: var(--primary-dark); }
+.pawid-visual #home-filters-title .pawid-icon { flex: 0 0 25px; width: 25px; height: 25px; }
+@media (max-width: 620px) { .pawid-visual #home-filters-title { font-size: 20px; } }
+
+/* Descripciones de las dos secciones con el mismo tamaño legible. */
+.pawid-visual #view-hogares .home-banner p,
+.pawid-visual #view-adopciones .adoption-hero-copy > p:not(.adoption-eyebrow),
+.pawid-visual #view-adopciones .adoption-hero-note { font-size: 16px; line-height: 1.65; }
+.pawid-visual #view-adopciones .adoption-hero-note .adoption-icon { width: 20px; height: 20px; flex-shrink: 0; }
+
+/* Alineación uniforme de las descripciones principales. */
+.pawid-visual .welcome-information > div > p,
+.pawid-visual #view-hogares .home-banner p,
+.pawid-visual #view-adopciones .adoption-hero-copy > p:not(.adoption-eyebrow) {
+  text-align: justify; text-align-last: left; text-justify: inter-word; hyphens: auto;
+}
+
+/* El título aprovecha el mismo ancho de columna que su descripción. */
+.pawid-visual .welcome-information h1,
+.pawid-visual .welcome-information > div > p { width: 100%; max-width: none; }
+.pawid-visual .welcome-information h1 { text-wrap: wrap; }
+
+/* Encabezado y salida del registro de mascotas. */
+.pawid-visual .pet-register-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.pawid-visual .pet-register-heading .eyebrow { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0; }
+.pawid-visual .pet-register-close { display: inline-grid; place-items: center; flex: 0 0 42px; width: 42px; height: 42px; border: 0; border-radius: 50%; background: #00857d; color: #fff; font-size: 28px; line-height: 1; text-decoration: none; box-shadow: 0 4px 10px #00595c26; }
+.pawid-visual .pet-register-close:hover { background: #006d67; color: #fff; text-decoration: none; }
+.pawid-visual .pet-register-close:focus-visible { outline: 3px solid #438187; outline-offset: 3px; }
+.pawid-visual .pet-register-close[aria-disabled="true"] { opacity: .5; pointer-events: none; }

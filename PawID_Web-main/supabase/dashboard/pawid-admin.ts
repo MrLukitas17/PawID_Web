@@ -11,7 +11,7 @@ const ADOPTION_FIELDS = ['id', 'usuario_id', 'mascota_id', 'nombre', 'descripcio
   'raza', 'edad', 'esterilizado', 'vacunas', 'created_at', 'updated_at'];
 const HOME_FIELDS = ['id', 'usuario_id', 'nombre_hogar', 'descripcion', 'especie', 'tamaño',
   'region', 'comuna', 'telefono', 'contacto', 'disponibilidad', 'created_at', 'updated_at'];
-const ARTICLE_FIELDS = ['id', 'titulo', 'contenido', 'imagen_url', 'publicado', 'created_at', 'updated_at'];
+const ARTICLE_FIELDS = ['id', 'clave', 'titulo', 'contenido', 'url_fuente', 'imagen_url', 'publicado', 'created_at', 'updated_at'];
 const PAGE_FIELDS = ['pagina', 'tamano_pagina'];
 const ACTION_FIELDS = Object.freeze({
   dashboard: [],
@@ -74,7 +74,7 @@ function recordId(value) {
 }
 
 function articleValues(article, creating) {
-  allowedFields(article, ['titulo', 'contenido', 'imagen_url', 'publicado']);
+  allowedFields(article, ['titulo', 'contenido', 'url_fuente', 'imagen_url', 'publicado']);
   if (Object.keys(article).length === 0) fail(400, 'Indica los datos del artículo.');
   const values = {};
   for (const [field, max] of [['titulo', 180], ['contenido', 30000]]) {
@@ -90,19 +90,24 @@ function articleValues(article, creating) {
     if (typeof article.publicado !== 'boolean') fail(400, 'El estado publicado debe ser verdadero o falso.');
     values.publicado = article.publicado;
   } else if (creating) values.publicado = false;
-  if (Object.hasOwn(article, 'imagen_url')) {
-    const value = article.imagen_url;
-    if (value === null || value === '') values.imagen_url = null;
-    else {
-      if (typeof value !== 'string' || value.length > 2048) fail(400, 'La URL de imagen no es válida.');
-      let url;
-      try { url = new URL(value); } catch { fail(400, 'La URL de imagen debe ser una dirección HTTP o HTTPS absoluta.'); }
-      if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) {
-        fail(400, 'La URL de imagen debe usar HTTP o HTTPS y no contener credenciales.');
+  for (const field of ['imagen_url', 'url_fuente']) {
+    if (Object.hasOwn(article, field)) {
+      const value = article[field];
+      if (value === null || value === '') values[field] = null;
+      else {
+        const label = field === 'imagen_url' ? 'La URL de imagen' : 'El enlace del artículo';
+        if (typeof value !== 'string' || value.length > 2048) {
+          fail(400, field === 'imagen_url' ? 'La URL de imagen no es válida.' : 'El enlace del artículo no es válido.');
+        }
+        let url;
+        try { url = new URL(value); } catch { fail(400, `${label} debe ser una dirección HTTP o HTTPS absoluta.`); }
+        if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) {
+          fail(400, `${label} debe usar HTTP o HTTPS y no contener credenciales.`);
+        }
+        values[field] = url.href;
       }
-      values.imagen_url = url.href;
-    }
-  } else if (creating) values.imagen_url = null;
+    } else if (creating) values[field] = null;
+  }
   return values;
 }
 

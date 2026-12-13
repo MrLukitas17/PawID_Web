@@ -1,105 +1,101 @@
-# 🐾 PawID — Plataforma web
+# PawID — Plataforma web
 
-Sitio web de PawID: landing informativa, cuenta del usuario, mascotas, adopciones, hogares temporales, noticias y panel de administración. Comparte el backend (Supabase) y las cuentas con la aplicación móvil.
+Sitio de PawID para consultar información de cuidado responsable, administrar mascotas, publicar adopciones y ofrecer hogares temporales. Incluye un panel administrativo independiente.
 
-Proyecto de Título · Ingeniería en Informática · INACAP · Grupo G04 · 2026
+Proyecto de Título · Ingeniería en Informática · INACAP · Grupo G04 · 2026.
 
-- **Producción:** https://beta2-flax-one.vercel.app
-- **Aplicación móvil:** https://github.com/MrLukitas17/PawID_V2
+## Estructura vigente
 
----
-
-## 1. Componentes
-
-| Componente | Tecnología | Dónde se ejecuta |
-|---|---|---|
-| Páginas | HTML5, CSS3 y JavaScript (sin compilación) | Vercel |
-| Noticias (`api/news.js`) | Función serverless de Node.js (consulta RSS) | Vercel |
-| API del sitio (`pawid-api`) | Edge Function de Supabase (Deno) con `service_role` | Supabase |
-| Panel de administración (`pawid-admin`) | Edge Function de Supabase | Supabase |
-| Base de datos, autenticación y fotos | Supabase: PostgreSQL, Auth y Storage (`mascotas-fotos`) | Supabase (compartido con la app) |
-
-El navegador solo usa la clave **pública** (`publishable`). Las lecturas y escrituras de mascotas, publicaciones, perfil y fotos pasan por `pawid-api`, que valida al propietario en el servidor. Por eso las políticas RLS de las tablas no afectan al sitio.
-
-## 2. Estructura
-
-```
-templates/            Páginas: index.html, registrar-mascota.html, admin.html, conocer-mas.html
-css/  img/            Estilos e imágenes
-js/
-├── config.js         Configuración PÚBLICA (URL de Supabase y clave publishable)
-├── store.js          Conexión con pawid-api y Supabase Auth
-├── app.js            Lógica de la interfaz (cuenta, mascotas, adopciones, hogares)
-├── google-auth.js    Inicio de sesión con Google
-├── admin.js          Panel de administración
-└── news.js           Noticias
-api/news.js           Función serverless de noticias (Vercel)
-supabase/
-├── functions/        Código fuente de las Edge Functions
-├── dashboard/        Copias listas para pegar en el editor de Supabase
-└── migrations/       Cambios de esquema ya aplicados
-tests/                Pruebas automatizadas (Node.js)
-vercel.json           "/" abre templates/index.html
-```
-
-## 3. Autenticación (igual que la app móvil)
-
-| Proceso (BPMN) | Cómo funciona |
+| Carpeta o archivo | Función |
 |---|---|
-| Crear cuenta | `pawid-api` crea la cuenta en **Supabase Auth** (contraseña con bcrypt) y su perfil en `usuarios`; si el correo existe: "Ya existe una cuenta asociada a ese correo" |
-| Iniciar sesión | Supabase Auth valida correo y contraseña; `pawid-api` emite la sesión del sitio |
-| Google | Supabase Auth (OAuth) verifica la identidad; la cuenta se liga a la que tenga el mismo correo (**un correo = una cuenta**), sin contraseña adicional |
-| Cambiar contraseña | Correo registrado → código de 6 dígitos al correo → se valida → nueva contraseña |
+| templates/index.html | Inicio, acceso, Mi cuenta, mascotas, adopciones y hogares. |
+| templates/conocer-mas.html | Información de cuidado y tenencia responsable. |
+| templates/registrar-mascota.html | Registro de mascotas de la cuenta. |
+| templates/admin.html | Acceso administrativo y gestión de publicaciones y artículos. |
+| css/, img/, fonts/ | Diseño, imágenes y tipografía local. |
+| js/ | Lógica de las páginas y comunicación con el servidor. |
+| supabase/functions/ | Fuentes de las Edge Functions. |
+| supabase/dashboard/ | Copias generadas para el editor de funciones. |
+| supabase/migrations/, supabase/diagnostics/ | Historial SQL y diagnóstico. |
+| scripts/ | Preparación, comprobación y respaldo manual. |
+| tests/ | Pruebas de servidor e interfaz. |
+| vercel.json | Hace que / abra templates/index.html en Vercel. |
 
-Requisitos de contraseña: mínimo 10 caracteres, con una mayúscula, una minúscula, un número y un carácter especial (los mismos que la app).
+Aunque su nombre sea histórico, css/news.css da estilo a las tarjetas informativas del inicio y sigue siendo necesario. js/articulos-sitio.js consulta los artículos publicados en Supabase; las escrituras se realizan exclusivamente desde el panel mediante pawid-admin.
 
-## 4. Despliegue
+js/store-legacy.js se conserva porque se carga y se utiliza desde la capa de compatibilidad de js/store.js. Las imágenes pluto.png y nelson.png se usan en las pruebas visuales. Los archivos de licencia de fonts/ acompañan a la tipografía.
 
-### 4.1 Requisitos previos (una vez)
+## Abrir el sitio en el PC
 
-En Supabase ya deben estar aplicados los scripts del repositorio de la app (`supabase/migrations` de PawID_V2: `ficha_publica`, Parte 1 de autenticación y, al final, la Parte 2 de RLS) y la configuración de Auth (Confirm email desactivado, Google, SMTP y plantilla del código).
+Usar Live Server con PawID_Web-main como raíz y el puerto 5500:
 
-### 4.2 Edge Function `pawid-api`
+- Página principal: http://localhost:5500/templates/index.html
+- Administración: http://localhost:5500/templates/admin.html
 
-1. Supabase → **Edge Functions → pawid-api** → editar el código.
-2. Reemplazar todo por el contenido de `supabase/dashboard/pawid-api.ts` y presionar **Deploy**.
-3. En la configuración de la función, **Verify JWT** debe quedar **desactivado** (equivale a `verify_jwt = false`).
-4. **Edge Functions → Secrets:** `PAWID_APP_URL` con las direcciones autorizadas, separadas por coma:
-   ```
-   https://beta2-flax-one.vercel.app,http://localhost:5500
-   ```
-   `SUPABASE_URL`, `SUPABASE_ANON_KEY` y `SUPABASE_SERVICE_ROLE_KEY` las entrega Supabase automáticamente; no se copian a ningún archivo.
-5. Comprobar: abrir `https://<proyecto>.supabase.co/functions/v1/pawid-api` → debe responder `"ready": true` y `"version": 4`.
+La configuración .vscode/settings.json de la carpeta superior establece esa raíz, el host localhost y el puerto. Node se utiliza para las pruebas y herramientas, no para navegar por el sitio. Recargar con Ctrl + F5 si el navegador conserva estilos anteriores.
 
-Si se modifica `supabase/functions/pawid-api/`, regenerar la copia con `scripts/Preparar-Funciones.ps1`.
+### Abrir siempre en Inicio desde VS Code
 
-### 4.3 Sitio en Vercel
+Con la carpeta superior PawID_Web final abierta en VS Code, pulsar F5 y seleccionar **PawID: abrir Inicio**. La tarea inicia o reutiliza el servidor local en el puerto 5500 y abre templates/index.html, independientemente del archivo seleccionado en el editor. Requiere Node.js disponible en PATH y Chrome.
 
-1. Vercel → **Add New → Project** → importar este repositorio.
-2. **Framework Preset:** Other. Sin comando de compilación ni variables de entorno (`js/config.js` solo tiene datos públicos).
-3. **Deploy.** Cada *push* a `main` publica la nueva versión.
-4. En Supabase → **Authentication → URL Configuration → Redirect URLs** debe estar la dirección del sitio (`https://beta2-flax-one.vercel.app/#login`) para el retorno de Google.
+La dirección principal es http://localhost:5500/. El archivo index.html de la raíz dirige a Inicio. El panel administrativo conserva su dirección y sus comprobaciones de sesión.
 
-### 4.4 Ejecutar en local
+Si se utiliza el botón Go Live de Live Server, la extensión abre el archivo activo; para esa modalidad, seleccionar primero templates/index.html. La configuración F5 evita depender de esa selección.
 
-Abrir la carpeta con un servidor estático en el puerto 5500 (por ejemplo, Live Server de VS Code) y entrar a `http://localhost:5500/templates/index.html`.
+## Conexión y acceso
 
-## 5. Pruebas automatizadas
+Consultar [CONECTAR_SUPABASE.md](CONECTAR_SUPABASE.md).
 
-```
-node tests/adoptions.cjs     # servidor pawid-api: sesiones, permisos, autenticación
-node tests/checks.cjs        # interfaz
-node tests/recovery.cjs      # cambio de contraseña con código
-node tests/store.cjs
-node tests/import.cjs
-node tests/admin.cjs
-```
+- js/config.js contiene la URL y la clave pública del proyecto.
+- js/store.js conecta las operaciones normales con pawid-api.
+- js/google-auth.js conserva el acceso con Google.
+- js/account-security-live.js gestiona el flujo real de Seguridad de Mi cuenta.
+- js/admin.js mantiene una sesión administrativa independiente y llama a pawid-admin.
+- js/articulos-sitio.js muestra en Inicio únicamente los artículos publicados, con enlaces HTTP(S) seguros y contenido de texto.
 
-## 6. Problemas frecuentes
+La contraseña administrativa se administra en Supabase Auth. Las claves de servidor permanecen exclusivamente en el entorno de las Edge Functions.
 
-| Problema | Solución |
-|---|---|
-| "No se pudo conectar con Supabase" en el sitio publicado | Revisar que `PAWID_APP_URL` incluya la dirección exacta del sitio (sin "/" al final) |
-| Google vuelve al login sin entrar | Agregar la dirección del sitio en *Redirect URLs* de Supabase |
-| No llega el código de recuperación | Revisar spam y la configuración SMTP de Supabase |
-| Los cambios no se ven | Recargar con Ctrl + F5 (los scripts tienen versión `?v=` para evitar la caché) |
+## Rendimiento
+
+Los banners de adopciones y hogares usan copias WebP con las mismas dimensiones y transparencia; los PNG originales se conservan. Las imágenes fuera de la vista se cargan cuando se necesitan.
+
+Las fotografías nuevas JPEG o PNG de más de 400 KB se preparan en el navegador: lado mayor de hasta 2048 píxeles, sin recortar ni ampliar la imagen. Solo se utiliza el resultado si ahorra al menos un 10 %. Los formatos animados y las imágenes que el navegador no puede optimizar conservan su archivo original. Se decodifica una imagen a la vez para limitar la memoria y se suben como máximo dos fotos simultáneamente. El orden se conserva y un reintento reutiliza las fotos ya subidas.
+
+Las lecturas simultáneas idénticas comparten únicamente la petición en curso, separada por sesión. No se guardan respuestas privadas en una caché persistente. Los cambios de datos invalidan las lecturas compartidas; las respuestas tardías de otra sesión no vuelven a mostrar mascotas. El inicio agrupa los eventos de actualización de artículos y conserva sus tarjetas si el contenido no cambió.
+
+## Artículos del inicio
+
+El panel permite crear, editar, publicar, guardar como borrador y eliminar artículos con confirmación. Cada artículo admite título, contenido, enlace externo e imagen opcional. Los enlaces se pueden revisar antes de guardar. Las modificaciones se reflejan al volver al inicio; las pestañas abiertas del mismo sitio también reciben un aviso para actualizarse.
+
+Las dos tarjetas originales conservan su diseño mediante una clave interna que el editor no puede modificar. Para mantener sus pasos, separar los párrafos con una línea vacía y escribir cada paso como `1. Título`, seguido de su descripción en la siguiente línea. El contenido se presenta como texto, sin ejecutar HTML.
+
+Mejora activada el 2 de diciembre de 2026. El [SQL aprobado](supabase/propuestas/articulos_inicio.sql) agregó únicamente `clave` y `url_fuente` a `articulos_sitio`, un índice único y las dos tarjetas originales. Se actualizó solo `pawid-admin` a la versión 6 y se activó la interfaz local. Las políticas RLS, los permisos y las demás funciones conservaron su configuración. El SQL se guarda íntegro como referencia del cambio aprobado y no se ejecuta automáticamente.
+
+## Pruebas locales sin datos reales
+
+Pruebas de código, con servicios simulados:
+
+    node --test tests/account-security-edge.cjs tests/account-security-live.cjs tests/admin-entry.cjs tests/admin-ui.cjs tests/admin.cjs tests/adoptions.cjs tests/articulos.cjs tests/checks.cjs tests/import.cjs tests/performance.cjs tests/recovery.cjs tests/store-legacy.cjs tests/store.cjs
+
+Pruebas de interfaz en Chrome para Windows:
+
+    powershell -NoProfile -ExecutionPolicy Bypass -File tests/ui-improvements-browser.ps1 -Width 1280
+    powershell -NoProfile -ExecutionPolicy Bypass -File tests/ui-improvements-browser.ps1 -Width 390
+    powershell -NoProfile -ExecutionPolicy Bypass -File tests/admin-browser.ps1 -Width 1280 -Preview dashboard
+    powershell -NoProfile -ExecutionPolicy Bypass -File tests/admin-browser.ps1 -Width 390 -Preview dashboard
+    node tests/articulos-browser.cjs
+    node tests/performance-browser.cjs
+
+Los resultados y capturas se guardan en tests/browser-artifacts/, excluido por .gitignore; algunas pruebas usan perfiles temporales de Chrome. tests/referencia-pawid-browser.cjs permite una revisión visual adicional después de generar ui-content-1280.html con la prueba de interfaz. La prueba de artículos recorre el inicio y el administrador en escritorio y móvil con datos simulados, sin escribir en Supabase.
+
+Las pruebas contra servicios reales se ejecutan por separado. En particular, tests/supabase-live.cjs y tests/profile-live.cjs pueden crear o modificar registros de prueba y no forman parte de los comandos anteriores.
+
+## Mantenimiento
+
+- [Preparar-Funciones.ps1](scripts/Preparar-Funciones.ps1) genera las copias locales de las funciones normales.
+- [Preparar-Admin.ps1](scripts/Preparar-Admin.ps1) genera la copia local de pawid-admin.
+- Estos scripts no despliegan funciones.
+- Los archivos SQL se conservan como esquema e historial. Abrir el sitio no requiere ejecutarlos.
+- La publicación utiliza vercel.json. La limpieza local no requiere cambiar cuentas, tablas, relaciones ni políticas.
+
+La documentación de prototipos anteriores se consolidó en este archivo y en la guía de conexión. Se retiraron únicamente módulos sustituidos o desconectados de las páginas actuales y las pruebas exclusivas de esos módulos.

@@ -1,92 +1,57 @@
-# PawID conectado a Supabase
+# Conexión de PawID con Supabase
 
-Integración aplicada el **28/10/2026** al proyecto existente **ujsokaxksqwqojvctvtx**, compartido con la app móvil.
+Esta guía describe las responsabilidades del código actual. Sustituye instrucciones de prototipos anteriores; no solicita migrar usuarios ni ejecutar SQL para abrir la página.
 
-## Estado comprobado
+## Configuración pública
 
-- Migración pawid_conexion_web_tablas_existentes aplicada.
-- pawid-api desplegada y activa (versión de despliegue 3; protocolo 3). Diagnóstico ready=true con seis componentes preparados.
-- password-recovery desplegada y activa, pero ready=false: faltan la configuración de correo y el remitente. El formulario no ofrece recuperar mientras el servicio no esté listo.
-- Origen de la web permitido: http://localhost:5500. PAWID_APP_URL permite cambiarlo cuando se publique en otro dominio. No se habilitó CORS universal.
-- La configuración pública exige requireBackend=true: si el servidor falla, se informa el error; no se guardan datos nuevos solo en este navegador.
+[js/config.js](js/config.js) centraliza la URL del proyecto, la clave pública, el bucket de fotografías y la exigencia de conexión con el backend. La configuración actual apunta al proyecto ujsokaxksqwqojvctvtx, compartido con la aplicación móvil.
 
-## Datos de la web
+SUPABASE_SERVICE_ROLE_KEY se utiliza exclusivamente en las Edge Functions, nunca en HTML ni en JavaScript público.
 
-Usuarios usan usuarios; mascotas y sus antecedentes usan mascotas; adopciones usan publicacion_adopcion; hogares usan publicaciones_hogares__temporales. Las fotografías nuevas se suben a mascotas-fotos mediante autorización firmada por archivo. Las sesiones propias de PawID se verifican en pawid_web_sessions, protegida frente al acceso directo de anon/authenticated.
+En desarrollo se utiliza http://localhost:5500/templates/index.html y el panel está en http://localhost:5500/templates/admin.html. Los orígenes de producción y los retornos de Google deben corresponder a los dominios exactos configurados en cada servicio.
 
-Las tablas de publicaciones originales se ampliaron; no se crearon tablas paralelas de adopciones ni hogares. Se corrigieron las FK que confundían publicación.id con usuario.id: el propietario se relaciona mediante usuario_id. Se conservan los nombres, IDs y datos existentes. La aplicación móvil no fue editada; para usar campos nuevos como fotos múltiples debe leer esas columnas adicionales.
+## Componentes actuales
 
-Los textos educativos y el diseño continúan en HTML/CSS; no requieren base de datos para mostrarse.
+| Componente | Responsabilidad |
+|---|---|
+| js/store.js y pawid-api | Sesión y operaciones normales de perfiles, mascotas, adopciones, hogares y fotografías. |
+| js/store-legacy.js | Compatibilidad todavía conectada a store.js; se conserva. |
+| js/google-auth.js | Acceso con Google mediante Supabase Auth y finalización del acceso del sitio. |
+| js/account-security-live.js | Verificación y cambios reales de acceso de Mi cuenta. |
+| pawid-cuenta | Sincronización del correo confirmado y cierre de sesiones de la propia cuenta. |
+| js/admin.js y pawid-admin | Sesión administrativa independiente y operaciones autorizadas del panel. |
+| js/articulos-sitio.js | Lectura pública de artículos publicados para el inicio, con la clave pública del proyecto. |
 
-## Conservación de registros y pruebas reales
+El código conserva las estructuras existentes de usuarios, mascotas y publicaciones. La autorización administrativa utiliza public.pawid_admins y los artículos se gestionan mediante articulos_sitio. js/photos.js gestiona las vistas previas y galerías; la subida al bucket utiliza la autorización que prepara el servidor.
 
-Se verificaron cantidades y huellas de todos los campos originales antes y después: **24 usuarios y 17 mascotas permanecen exactamente iguales**. Adopciones y hogares empezaron y terminaron vacíos.
+El correo de Información personal es de solo lectura. Nombre, teléfono y fotografía se actualizan desde ese formulario. Correo y contraseña se cambian mediante Seguridad con las verificaciones correspondientes; ya no se carga la simulación antigua.
 
-Pasaron 26 comprobaciones reales con dos cuentas temporales: registro, login, sesión, subida de foto, alta/edición de mascota, galería y antecedentes, adopción, estado, hogar, disponibilidad, visibilidad pública, rechazo de acciones de otra cuenta y revocación de sesión. Se retiraron exclusivamente las cuentas, mascota, avisos y archivo temporales. No se cambiaron registros de usuarios existentes.
+## Administración independiente
 
-También pasaron 50 comprobaciones del servidor simulado, 17 de la capa de conexión, 21 de formularios/fotografías, 8 de importación y 7 del formulario de recuperación. Chrome pasó 32 comprobaciones a 1280 px y otras 32 a 390 px. La comprobación CORS devolvió 200 y el origen esperado. Estas pruebas no prueban el retorno OAuth real de Google con una cuenta del usuario ni el envío de correo, que sigue sin configurar.
+La cuenta autorizada es admin.pawid@gmail.com. Su contraseña se configura en Supabase Auth y no se incluye en el proyecto.
 
-## Abrir y recuperar datos antiguos
+pawid-admin valida el JWT con Supabase Auth y comprueba la pertenencia a pawid_admins antes de ejecutar operaciones. El frontend verifica el acceso mediante dashboard y mantiene una sesión aislada de la sesión normal.
 
-1. Abrir http://localhost:5500/templates/index.html con Live Server.
-2. Recargar con Ctrl + F5 e iniciar sesión de nuevo: la sesión antigua del navegador no autoriza operaciones del servidor.
-3. Si había publicaciones o antecedentes guardados solo en el navegador, ir a Adopciones y usar **Importar datos de este navegador** en el mismo origen y navegador donde se crearon. Se copian solo publicaciones propias y antecedentes de mascotas de la cuenta, se omiten ejemplos/IDs ya existentes y se conservan los originales locales.
-4. Revisar el resumen de importación. Los avisos sin una mascota propia válida requieren revisión; no se asignan a otra cuenta automáticamente.
+El menú actual muestra Dashboard, Adopciones, Hogares temporales y Artículos. La moderación y las operaciones de artículos pasan por pawid-admin; las confirmaciones de eliminación se mantienen.
 
-El asistente no puede leer el almacenamiento del navegador personal desde el terminal. Los datos antiguos no se consideran migrados hasta ejecutar esa importación y revisar su resultado.
+El lector del inicio solicita una lista fija de campos de `articulos_sitio`, filtrada por `publicado = true`; no envía la sesión administrativa. La política de lectura pública de artículos publicados ya existe y se conserva. Los borradores no se muestran al público. El contenido se inserta como texto y los enlaces solo admiten HTTP(S) sin credenciales.
 
-## Pendientes concretos
+La mejora de artículos quedó activada el 2 de diciembre de 2026. [supabase/propuestas/articulos_inicio.sql](supabase/propuestas/articulos_inicio.sql) conserva el SQL exacto aprobado y aplicado para incorporar `clave`, `url_fuente` y las dos tarjetas actuales del inicio. `pawid-admin` quedó en la versión 6. Se verificó que las políticas y permisos existentes siguieran iguales. El archivo SQL conserva su texto original de revisión y no se ejecuta automáticamente ni debe aplicarse otra vez para abrir la página.
 
-**Correo:** configurar RESEND_API_KEY y PAWID_EMAIL_FROM con un remitente verificado en Edge Functions > Secrets. Configurar PAWID_APP_URL con la URL pública cuando corresponda. No compartir claves en el chat ni colocarlas en el JS del navegador.
+## Entorno del servidor
 
-**Permisos heredados:** se detectaron políticas ALL con condición true en usuarios, mascotas y otros módulos, además de acceso amplio a Storage. La función de la web valida propietarios, pero esas políticas dejan otras vías directas de acceso abiertas. No se retiraron sin adaptar también el cliente móvil. Se requiere una revisión del modelo de acceso compartido antes de exponerlo públicamente. [Documentación RLS](https://supabase.com/docs/guides/database/postgres/row-level-security).
+- SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY permanecen en el entorno de las funciones de Supabase.
+- PAWID_APP_URL configura los orígenes de las funciones que la utilizan.
+- PAWID_ADMIN_ORIGINS contiene la lista exacta de orígenes permitidos por pawid-admin. Los ejemplos locales están en [su .env.example](supabase/functions/pawid-admin/.env.example).
 
-El Advisor mantiene avisos informativos de RLS sin políticas en tablas operadas solo por servidor (intencional: no se abre acceso anónimo a sesiones/tokens/publicaciones) y en veterinarias. [Explicación del aviso](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy). También informó protección de contraseñas filtradas de Supabase Auth desactivada; no se alteró su configuración: [detalle](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection).
+El acceso administrativo no utiliza comodines. Un dominio de producción requiere incluir su origen HTTPS exacto en la configuración correspondiente.
 
-## Archivos y mantenimiento
+## Mantenimiento
 
-La fuente del servidor está en supabase/functions/pawid-api/. Preparar-Funciones.ps1 regenera las copias pegables en supabase/dashboard y no despliega nada. Las dependencias Supabase JS están fijadas en 2.118.0. La clave pública existente fue validada contra el proyecto; no se solicitaron ni guardaron claves administrativas en el navegador.
+Las fuentes están en supabase/functions/. Las copias de supabase/dashboard/ se generan con los scripts de preparación y no sustituyen a los fuentes originales.
 
-La migración local 202610280001_conexion_web.sql representa la ampliación aplicada. No ejecutar las antiguas 202610200001/002 ni usar db push sin reconciliar primero el historial de migraciones remoto. La aplicación y la migración ya están activadas: no es necesario copiar SQL para usar la web.
+Las migraciones, el diagnóstico y el SQL adicional de mascotas se conservan como historial y herramientas. No se ejecutan automáticamente ni su presencia implica que deban aplicarse otra vez.
 
-Las pruebas locales se ejecutan con Node:
+La limpieza local no modifica funciones desplegadas, cuentas, tablas, relaciones ni políticas. El estado remoto debe verificarse por separado antes de cambiar configuración o desplegar.
 
-    node tests/checks.cjs
-    node tests/store.cjs
-    node tests/adoptions.cjs
-    node tests/import.cjs
-    node tests/recovery.cjs
-
-Las pruebas Chrome se ejecutan con tests/browser-checks.ps1. tests/supabase-live.cjs requiere confirmación explícita por argumento porque crea registros reales de prueba; no forma parte de las pruebas rutinarias y requiere retirar las cuentas temporales identificadas en su resultado. No ejecutarlo contra datos personales existentes.
-
-## Perfil y acciones por pestaña (28/10)
-
-Cuenta incluye Editar perfil para cambiar nombre y teléfono. El correo se muestra como identificador de cuenta de solo lectura. El servidor guarda únicamente esos dos campos en el usuario de la sesión: no acepta un ID de propietario enviado por el navegador.
-
-En Todas de adopciones no se muestran editar, eliminar ni cambiar estado. En Todos de hogares solo aparece Ver ficha. Contactar y las acciones de administración están en Mis publicaciones. La ficha conserva sus opciones de consulta.
-
-Esta revisión pasó 56 comprobaciones del servidor y 41 de navegador en cada ancho (1280 y 390 px). El cambio de perfil requiere pawid-api versión de despliegue 2, ya desplegada.
-
-## Foto de perfil
-
-El panel de cuenta incluye foto con vista previa, nombre, correo de solo lectura y teléfono. Admite JPG, PNG y WebP de hasta 5 MB. Seleccionar o quitar una foto no cambia el perfil hasta Guardar cambios. Cancelar conserva la foto anterior. El avatar de la barra superior se actualiza después de guardar.
-
-Las imágenes nuevas se guardan en Storage con autorización firmada; usuarios.foto_path guarda la URL. El servidor valida que la nueva URL corresponda a la carpeta de la cuenta. No hay cambios de esquema adicionales. Quitar/reemplazar la foto cambia la referencia del perfil y no elimina archivos anteriores de otras publicaciones.
-
-Esta revisión pasó 62 comprobaciones de servidor y 47 de navegador en escritorio y móvil. pawid-api versión de despliegue 3 está activa.
-
-## Mi cuenta PawID y simulación de Seguridad
-
-El panel ahora se llama Mi cuenta PawID y tiene una pestaña Seguridad de demostración para cuentas manuales. No envía correos ni cambia credenciales: consultar SEGURIDAD_CUENTA_SIMULACION.md para el alcance y los puntos de integración futuros. Google conserva el correo de solo lectura. No se modificó el backend en este cambio.
-
-## Autenticación con Supabase Auth (19/11/2026)
-
-El sitio usa ahora las mismas cuentas que la aplicación móvil:
-
-- **Crear cuenta e iniciar sesión:** `pawid-api` valida con Supabase Auth (ya no compara SHA-256 en `usuarios`). El perfil de `usuarios` queda ligado con la columna `auth_id`.
-- **Google:** sin contraseña PawID adicional; la cuenta se liga a la que tenga el mismo correo (un correo = una cuenta).
-- **Recuperar contraseña:** código de 6 dígitos enviado por Supabase Auth (SMTP del proyecto). La función `password-recovery` y la tabla `password_reset_tokens` ya no se usan.
-- **PAWID_APP_URL** acepta varias direcciones separadas por coma.
-- `pawid-api` versión 4. Requiere haber ejecutado la Parte 1 (`20261118_1_auth.sql`) del repositorio de la app.
-
-Las cuentas antiguas de correo y contraseña deben registrarse de nuevo con el mismo correo: al hacerlo recuperan su perfil y sus mascotas.
+Consultar [README.md](README.md) para Live Server y pruebas locales con servicios simulados. Las pruebas de servicios reales son herramientas separadas y no forman parte de la limpieza.

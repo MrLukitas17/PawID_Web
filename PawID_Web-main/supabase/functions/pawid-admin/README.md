@@ -1,4 +1,4 @@
-# PawID Admin — implementación local, sin desplegar
+# PawID Admin — contrato y mantenimiento
 
 Función independiente de `pawid-api`. No modifica el inicio de sesión normal, cuentas,
 relaciones, políticas antiguas, Storage, historial médico ni calendario.
@@ -80,7 +80,7 @@ No se admiten tablas, columnas, filtros arbitrarios, SQL, orden ni acciones adic
 | `editar_articulo` | `id`, `articulo` | Modifica solo los campos enviados y establece `updated_at` en el servidor. |
 | `eliminar_articulo` | `id`, `confirmar: true` | Elimina exclusivamente el artículo identificado. |
 
-Los IDs deben ser UUID. La interfaz futura deberá mostrar una confirmación antes
+Los IDs deben ser UUID. La interfaz muestra una confirmación antes
 de enviar `confirmar: true`; el booleano expresa esa confirmación, no sustituye la autorización.
 Las eliminaciones no borran propietarios, mascotas ni fotografías de Storage.
 
@@ -98,17 +98,28 @@ Ejemplo de artículo:
   "articulo": {
     "titulo": "Cuidados cotidianos",
     "contenido": "Texto informativo del artículo.",
-    "imagen_url": "https://ejemplo.cl/imagen.jpg",
+    "url_fuente": "https://registratumascota.cl/",
+    "imagen_url": null,
     "publicado": false
   }
 }
 ```
 
 `titulo` y `contenido` son obligatorios al crear (máximos de 180 y 30000 caracteres).
-`imagen_url` es opcional: URL HTTP(S) absoluta sin credenciales; `null` o `""` la
-eliminan. `publicado` es booleano y por defecto `false`. Al editar, los campos
-omitidos se conservan. El contenido es texto: la futura interfaz debe renderizarlo
-con `textContent`, sin interpretarlo como HTML. No se descargan imágenes en el servidor.
+`url_fuente` e `imagen_url` son opcionales: URL HTTP(S) absoluta sin credenciales,
+de hasta 2048 caracteres; `null` o `""` eliminan el valor. `publicado` es booleano y por defecto `false`. Al editar, los campos
+omitidos se conservan. El contenido es texto: las interfaces utilizan
+`textContent`, sin interpretarlo como HTML. No se descargan imágenes ni enlaces en el servidor.
+
+`clave` identifica el diseño de las dos tarjetas originales del inicio. Se devuelve
+en los listados, pero ninguna acción acepta crearla o modificarla desde el navegador.
+Los artículos nuevos usan `clave = null`. El inicio consulta únicamente publicados
+mediante la política pública ya existente; no se cambia RLS ni se añade una acción administrativa.
+
+Esta ampliación se aplicó el 2 de diciembre de 2026 con aprobación del usuario:
+[SQL exacto aplicado](../../propuestas/articulos_inicio.sql), seguido del despliegue
+exclusivo de `pawid-admin` versión 6. Se conservaron JWT, CORS, políticas y permisos.
+El archivo SQL y los scripts de preparación no ejecutan cambios remotos automáticamente.
 
 Errores: `400` parámetros/acción inválidos o falta de confirmación; `401` sin sesión
 válida; `403` sin permiso/origen no permitido; `404` registro inexistente;
@@ -125,7 +136,7 @@ de permisos impide operar sobre las tablas administrativas.
   vacunas descriptivas y descripción existentes; solo lectura, sin consultar `historial_medico`.
 - `publicacion_adopcion`: ficha, fotos, responsable y estado; lectura/eliminación.
 - `publicaciones_hogares__temporales`: ficha, responsable y disponibilidad; lectura/eliminación.
-- `articulos_sitio`: `id`, `titulo`, `contenido`, `imagen_url`, `publicado`,
+- `articulos_sitio`: `id`, `clave`, `titulo`, `contenido`, `url_fuente`, `imagen_url`, `publicado`,
   `created_at`, `updated_at`; lectura y gestión.
 
 Las selecciones tienen columnas explícitas y las respuestas vuelven a aplicar una

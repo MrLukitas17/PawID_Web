@@ -6,14 +6,16 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Acceso y panel de administración de PawID.">
   <title>Administración | PawID</title>
-  <link rel="stylesheet" href="/css/styles.css?v=14">
-  <link rel="stylesheet" href="/css/admin.css?v=1">
+  <link rel="stylesheet" href="/css/styles.css?v=19">
+  <link rel="stylesheet" href="/css/admin.css?v=6">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script>
   <script defer src="/js/config.js?v=15"></script>
-  <script defer src="/js/photos.js?v=12"></script>
+  <script defer src="/js/photos.js?v=13"></script>
   <script defer src="/js/admin-entry.js?v=1"></script>
-  <script defer src="/js/admin.js?v=3"></script>
-  <link rel="stylesheet" href="/css/ajustes-ui.css?v=1">
+  <script defer src="/js/admin.js?v=7"></script>
+  <link rel="stylesheet" href="/css/ajustes-ui.css?v=9">
+  <link rel="stylesheet" href="/css/calma-activa.css?v=2">
+  <meta name="theme-color" content="#2F7C82">
 </head>
 <body class="admin-page">
   <a class="admin-skip" href="#admin-main">Saltar al contenido</a>
@@ -55,9 +57,9 @@
         <p class="admin-sidebar-label">PANEL DE ADMINISTRACIÓN</p>
         <nav class="admin-nav" aria-label="Secciones del administrador">
           <button type="button" data-section="dashboard" aria-current="page"><span aria-hidden="true">▦</span> Dashboard</button>
-          <button type="button" data-section="adopciones"><span aria-hidden="true">♡</span> Adopciones</button>
-          <button type="button" data-section="hogares"><span aria-hidden="true">⌂</span> Hogares temporales</button>
-          <button type="button" data-section="articulos"><span aria-hidden="true">▤</span> Artículos</button>
+          <button type="button" data-section="adopciones"><span aria-hidden="true">🐾</span> Adopciones</button>
+          <button type="button" data-section="hogares"><span aria-hidden="true">🏠</span> Hogares temporales</button>
+          <button type="button" data-section="articulos"><span aria-hidden="true">📄</span> Artículos</button>
         </nav>
         <div class="admin-account"><span class="admin-account-avatar" aria-hidden="true">P</span><div><strong>Administración PawID</strong><span id="admin-account-email"></span></div></div>
         <button id="admin-logout" type="button" class="admin-logout"><span aria-hidden="true">↪</span> Cerrar sesión</button>
@@ -70,9 +72,9 @@
 
         <section id="admin-dashboard" aria-label="Estadísticas generales" hidden>
           <div class="admin-stats-grid">
-            <article class="admin-stat-card"><span class="admin-stat-icon admin-stat-coral" aria-hidden="true">♡</span><h2>Adopciones</h2><strong id="stat-adoptions">—</strong><div class="admin-stat-breakdown"><span>Activas <b id="stat-adoptions-active">—</b></span><span>Inactivas <b id="stat-adoptions-inactive">—</b></span></div></article>
-            <article class="admin-stat-card"><span class="admin-stat-icon" aria-hidden="true">⌂</span><h2>Hogares temporales</h2><strong id="stat-homes">—</strong><div class="admin-stat-breakdown"><span>Disponibles <b id="stat-homes-available">—</b></span><span>No disponibles <b id="stat-homes-unavailable">—</b></span><span id="stat-homes-unknown-wrap" hidden>Sin estado <b id="stat-homes-unknown">—</b></span></div></article>
-            <article class="admin-stat-card"><span class="admin-stat-icon admin-stat-coral" aria-hidden="true">▤</span><h2>Artículos</h2><strong id="stat-articles">—</strong><div class="admin-stat-breakdown"><span>Publicados <b id="stat-articles-published">—</b></span><span>Borradores <b id="stat-articles-drafts">—</b></span></div></article>
+            <article class="admin-stat-card"><span class="admin-stat-icon admin-stat-coral" aria-hidden="true">🐾</span><h2>Adopciones</h2><strong id="stat-adoptions">—</strong><div class="admin-stat-breakdown"><span>Activas <b id="stat-adoptions-active">—</b></span><span>Inactivas <b id="stat-adoptions-inactive">—</b></span></div></article>
+            <article class="admin-stat-card"><span class="admin-stat-icon" aria-hidden="true">🏠</span><h2>Hogares temporales</h2><strong id="stat-homes">—</strong><div class="admin-stat-breakdown"><span>Disponibles <b id="stat-homes-available">—</b></span><span>No disponibles <b id="stat-homes-unavailable">—</b></span><span id="stat-homes-unknown-wrap" hidden>Sin estado <b id="stat-homes-unknown">—</b></span></div></article>
+            <article class="admin-stat-card"><span class="admin-stat-icon admin-stat-coral" aria-hidden="true">📄</span><h2>Artículos</h2><strong id="stat-articles">—</strong><div class="admin-stat-breakdown"><span>Publicados <b id="stat-articles-published">—</b></span><span>Borradores <b id="stat-articles-drafts">—</b></span></div></article>
           </div>
           <p id="admin-updated-at" class="admin-updated-at"></p>
           <div class="admin-shortcuts"><article><span class="admin-eyebrow">UNA OPORTUNIDAD DE ENCUENTRO</span><h2>Acompaña las adopciones</h2><p>Revisa las fichas y las publicaciones que comparte la comunidad.</p><button class="btn btn-green" type="button" data-section="adopciones">Revisar adopciones →</button></article><article><span class="admin-eyebrow">INFORMAR TAMBIÉN ES CUIDAR</span><h2>Comparte información útil</h2><p>Prepara artículos y mantén actualizado el contenido informativo.</p><button class="btn btn-outline" type="button" data-section="articulos">Gestionar artículos →</button></article></div>
@@ -85,7 +87,7 @@
           </div>
           <p id="admin-record-count" class="admin-record-count"></p>
           <div id="admin-records"></div>
-          <div id="admin-empty" class="empty-state admin-empty" hidden><span aria-hidden="true">🐾</span><h2 id="admin-empty-title">Todavía no hay registros</h2><p id="admin-empty-description"></p></div>
+          <div id="admin-empty" class="empty-state admin-empty" hidden><span id="admin-empty-icon" aria-hidden="true"></span><h2 id="admin-empty-title">Todavía no hay registros</h2><p id="admin-empty-description"></p></div>
           <nav id="admin-pagination" class="admin-pagination" aria-label="Paginación de registros" hidden><button id="admin-page-prev" class="btn btn-outline" type="button">← Anterior</button><span id="admin-page-label" aria-live="polite"></span><button id="admin-page-next" class="btn btn-outline" type="button">Siguiente →</button></nav>
         </section>
       </div>
@@ -97,6 +99,6 @@
 
   <dialog id="admin-confirm-dialog" class="admin-dialog admin-confirm-dialog" aria-labelledby="admin-confirm-title" aria-describedby="admin-confirm-description"><div class="admin-dialog-heading"><div><p class="admin-eyebrow">CONFIRMAR ELIMINACIÓN</p><h2 id="admin-confirm-title">¿Eliminar este registro?</h2></div><button id="admin-confirm-close" class="admin-dialog-close" type="button" aria-label="Cancelar eliminación">×</button></div><p id="admin-confirm-description"></p><p class="admin-confirm-note">Esta acción no se puede deshacer.</p><div id="admin-confirm-error" class="form-message error" role="alert" hidden></div><div class="admin-dialog-actions"><button id="admin-confirm-cancel" class="btn btn-outline" type="button">Cancelar</button><button id="admin-confirm-delete" class="btn admin-btn-danger" type="button">Sí, eliminar</button></div></dialog>
 
-  <dialog id="admin-article-dialog" class="admin-dialog admin-article-dialog" aria-labelledby="admin-article-title"><div class="admin-dialog-heading"><div><p class="admin-eyebrow">INFORMACIÓN DEL SITIO</p><h2 id="admin-article-title">Crear artículo</h2></div><button id="admin-article-close" class="admin-dialog-close" type="button" aria-label="Cerrar editor">×</button></div><form id="admin-article-form"><fieldset id="admin-article-fields"><label for="admin-article-name">Título<input id="admin-article-name" name="titulo" maxlength="180" required></label><label for="admin-article-content">Contenido<textarea id="admin-article-content" name="contenido" rows="8" maxlength="30000" required></textarea></label><label for="admin-article-image">URL de imagen <span class="admin-optional">(opcional)</span><input id="admin-article-image" name="imagen_url" type="url" maxlength="2048" placeholder="https://ejemplo.cl/imagen.jpg"></label><img id="admin-article-preview" class="admin-article-preview" alt="Vista previa de la imagen del artículo" referrerpolicy="no-referrer" hidden><label class="admin-checkbox" for="admin-article-published"><input id="admin-article-published" name="publicado" type="checkbox"><span>Publicado<span class="admin-field-help">Desmárcalo para guardar como borrador.</span></span></label></fieldset><div id="admin-article-error" class="form-message error" role="alert" hidden></div><div class="admin-dialog-actions"><button id="admin-article-cancel" class="btn btn-outline" type="button">Cancelar</button><button id="admin-article-save" class="btn btn-green" type="submit">Guardar artículo</button></div></form></dialog>
+  <dialog id="admin-article-dialog" class="admin-dialog admin-article-dialog" aria-labelledby="admin-article-title"><div class="admin-dialog-heading"><div><p class="admin-eyebrow">INFORMACIÓN DEL SITIO</p><h2 id="admin-article-title">Crear artículo</h2></div><button id="admin-article-close" class="admin-dialog-close" type="button" aria-label="Cerrar editor">×</button></div><form id="admin-article-form"><fieldset id="admin-article-fields"><label for="admin-article-name">Título<input id="admin-article-name" name="titulo" maxlength="180" required></label><label for="admin-article-source">URL del artículo o fuente <span class="admin-optional">(opcional)</span><input id="admin-article-source" name="url_fuente" type="url" maxlength="2048" placeholder="https://sitio.cl/articulo"><span class="admin-field-help">Incluye el enlace completo a la información que quieres compartir.</span></label><a id="admin-article-link-preview" class="admin-article-source" target="_blank" rel="noopener noreferrer" hidden>Revisar enlace ↗</a><label for="admin-article-content">Contenido<textarea id="admin-article-content" name="contenido" rows="8" maxlength="30000" required></textarea><span class="admin-field-help">Separa los párrafos con una línea en blanco. Para agregar pasos, escribe «1. Título» y su explicación en la línea siguiente.</span></label><label for="admin-article-image">URL de imagen <span class="admin-optional">(opcional)</span><input id="admin-article-image" name="imagen_url" type="url" maxlength="2048" placeholder="https://ejemplo.cl/imagen.jpg"></label><img id="admin-article-preview" class="admin-article-preview" alt="Vista previa de la imagen del artículo" referrerpolicy="no-referrer" hidden><label class="admin-checkbox" for="admin-article-published"><input id="admin-article-published" name="publicado" type="checkbox"><span>Publicado<span class="admin-field-help">Los publicados aparecen en Inicio. Desmárcalo para guardar como borrador.</span></span></label></fieldset><div id="admin-article-error" class="form-message error" role="alert" hidden></div><div class="admin-dialog-actions"><button id="admin-article-cancel" class="btn btn-outline" type="button">Cancelar</button><button id="admin-article-save" class="btn btn-green" type="submit">Guardar artículo</button></div></form></dialog>
 </body>
 </html>

@@ -8,6 +8,8 @@ const registerCard = document.getElementById("register-pet-card");
 const form = document.getElementById("formMascota");
 const btn = document.getElementById("btnGuardar");
 const msg = document.getElementById("mensajeEstado");
+const closeRegistration = document.getElementById("pet-register-close");
+closeRegistration.addEventListener("click", event => { if (btn.disabled) event.preventDefault(); });
 const photoPicker = PawPhotos.createPicker(document.getElementById("inputFoto"), document.getElementById("preview-container"));
 
 async function checkSession() {
@@ -25,6 +27,7 @@ checkSession();
 form.addEventListener("submit", async e => {
   e.preventDefault();
   if (!usuarioActual || !petStore.hasSession() || btn.disabled) return;
+  closeRegistration.setAttribute("aria-disabled", "true");
   btn.disabled = true; btn.textContent = "Guardando..."; msg.hidden = true; photoPicker.setBusy(true);
   try {
     const fotos = await photoPicker.save(file => petStore.uploadPhoto(file));
@@ -41,5 +44,5 @@ form.addEventListener("submit", async e => {
     sessionStorage.setItem("mensaje_exito_mascota", "Mascota registrada correctamente.");
     location.href = "/templates/index.html#mascotas";
   } catch (err) { msg.textContent = err.message || "No fue posible registrar la mascota."; msg.className = "form-message error"; msg.hidden = false; }
-  finally { btn.disabled = false; btn.textContent = "Registrar mascota"; photoPicker.setBusy(false); }
+  finally { closeRegistration.removeAttribute("aria-disabled"); btn.disabled = false; btn.textContent = "Registrar mascota"; photoPicker.setBusy(false); }
 });

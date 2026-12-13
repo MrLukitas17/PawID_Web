@@ -1,0 +1,317 @@
+/* Armonía Natural: identidad compartida por PawID y su administración.
+   Se conserva la ruta existente para mantener las referencias del proyecto. */
+:root {
+  color-scheme: light;
+  --primary: #2F7C82;
+  --primary-dark: #245B60;
+  --primary-hover: #286B70;
+  --secondary: #428983;
+  --mint: #ABCEB0;
+  --aqua: #AFCED1;
+  --accent: #F69B7E;
+  --accent-hover: #E88A6D;
+  --peach: #F8B799;
+  --sand: #F6EDDE;
+  --background: #FEFBF4;
+  --surface: #FFFFFF;
+  --surface-green: #E5F0E5;
+  --surface-aqua: #DFEDEE;
+  --text-primary: #245B60;
+  --text-secondary: #475B5B;
+  --border: #D9E5DE;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --shadow-sm: 0 4px 12px rgba(36, 91, 96, .05);
+  --shadow-md: 0 8px 24px rgba(36, 91, 96, .08);
+  --transition: background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease;
+
+  /* Variantes legibles sobre fondos menta, coral y melocotón. */
+  --primary-soft: var(--surface-aqua);
+  --sage: var(--mint);
+  --sage-strong: var(--primary-dark);
+  --sage-soft: var(--surface-green);
+  --sage-ink: #1E4F53;
+  --accent-ink: #4F2D22;
+  --accent-strong: #6D3929;
+  --accent-soft: var(--peach);
+  --page: var(--background);
+  --soft: var(--sand);
+  --ink: var(--text-secondary);
+  --muted: var(--text-secondary);
+  --line: var(--border);
+  --on-primary: #FFFFFF;
+  --on-primary-muted: #FFFFFF;
+  --danger: #A44036;
+  --danger-hover: #88362E;
+  --danger-soft: #F9ECE8;
+  --danger-line: #E6C7C1;
+  --warning: #885421;
+  --warning-soft: #FFF1DA;
+  --focus: var(--primary-dark);
+
+  /* Compatibilidad con los componentes existentes. */
+  --teal: var(--primary);
+  --teal-dark: var(--primary-dark);
+  --coral: var(--accent);
+  --coral-dark: var(--accent-hover);
+}
+
+body, .auth-screen, .admin-page { background: var(--page); color: var(--ink); }
+::selection { background: var(--primary-soft); color: var(--primary); }
+:focus-visible { outline-color: var(--focus) !important; }
+.topbar, .admin-topbar, .info-header, .info-footer {
+  background-color: var(--primary);
+  background-image: linear-gradient(110deg, var(--primary), var(--primary-hover));
+}
+.nav-link, .info-header a, .info-footer a { color: var(--on-primary); }
+.topbar :focus-visible, .admin-topbar :focus-visible, .info-footer :focus-visible { outline-color: var(--peach) !important; }
+
+/* Títulos en petróleo profundo y contenido en grafito natural. */
+.section-heading h1, .auth-card h1, .register-card h1,
+.about-copy h2, .welcome-panel h1, .welcome-information h1,
+.welcome-care h2, .pet-guides-heading h2, .guide-caption h3,
+.info-banner h1, .info-section h2, .info-grid h3,
+.pet-card h3, .adoption-card h2, .adoption-detail-content h2,
+.home-detail-header h2, .profile-panel-heading h2,
+.profile-section-heading h3, .profile-summary h3,
+.account-security-pane h3, .security-step h4 { color: var(--text-primary); }
+.eyebrow, .guide-category, .info-eyebrow { color: var(--muted); }
+.section-heading p, .auth-subtitle, .switch-auth, .about-copy p,
+.welcome-panel p, .welcome-information > div > p, .welcome-care li p,
+.pet-guides-heading > p, .guide-caption p, .guide-caption small,
+.guides-disclaimer, .info-intro, .info-section p,
+.pet-meta, .home-card p, .adoption-breed, .adoption-description,
+.adoption-card-meta, .adoption-detail-breed, .adoption-detail-description,
+.adoption-detail-grid span, .home-detail-description,
+.modal-description, .field-help, .profile-panel-heading > p,
+.profile-summary > p, .profile-section-heading p, .profile-email-help,
+.account-security-intro, .account-google-lock p, .security-step > p,
+.security-options span, .security-pending-note { color: var(--muted); }
+.welcome-care strong, .adoption-detail-grid strong { color: var(--ink); }
+.guide-caption a, .info-back, .info-text-link, .info-grid a,
+.info-source-links a, .password-toggle { color: var(--primary-dark); }
+
+/* Superficies claras, con bordes suaves y sin alterar las dimensiones de las fichas. */
+.account-menu, .pet-card, .home-card, .notice-card, .adoption-card,
+.pet-guide, .guide-caption, .modal-box, .empty-state,
+.filter-search-box, .filter-search-box input, .adoption-filters input,
+.btn-outline, .security-options button, .pet-carousel-controls button,
+.pet-carousel-controls span, .photo-previews button, .info-grid article,
+.info-source-links a { background: var(--surface); border-color: var(--line); }
+.account-menu, .pet-card, .home-card, .notice-card { color: var(--ink); }
+.pet-photo, .pet-photo-large, .notice-image, .adoption-card-image,
+.adoption-image-placeholder, .adoption-detail-image,
+#detalle-mascota-foto, #detalle-mascota-foto .pet-carousel-controls,
+.photo-previews img, .about-visual, .welcome-visual { background: var(--soft); }
+.toolbar, .responsible-strip { background: var(--surface); border-color: var(--line); }
+.responsible-strip p { color: var(--muted); }
+.welcome-care, .profile-summary, .account-google-lock,
+.info-banner { background: var(--sage-soft); border-color: var(--line); }
+.welcome-care {
+  background-image: linear-gradient(145deg, var(--surface-green), var(--surface-aqua));
+}
+.care-symbol, .info-card-number { background: var(--mint); color: var(--sage-ink); }
+.welcome-care li > span { background: var(--surface); color: var(--sage-strong); }
+.profile-avatar { background: var(--aqua); color: var(--primary-dark); border-color: var(--surface); box-shadow: var(--shadow-sm); }
+.info-card-number { background: var(--aqua); color: var(--primary-dark); }
+.info-about, .info-section .info-note, .account-tabs { border-color: var(--line); }
+.info-care-section { background: var(--accent-soft); }
+.info-care-section article { background: var(--surface); border-color: var(--line); }
+.info-banner { background-image: linear-gradient(125deg, var(--background), var(--surface-green)); }
+.info-banner-card {
+  background-color: var(--primary);
+  background-image: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: var(--on-primary); box-shadow: 10px 12px 0 var(--mint);
+}
+.info-banner-card h2, .info-banner-card p { color: var(--on-primary); }
+
+/* Acciones principales en petróleo y adopciones destacadas en coral cálido. */
+.btn-green, .publication-scope-btn.active,
+.home-detail-icon { background: var(--primary); color: var(--on-primary); }
+.btn-green:hover {
+  background: var(--primary-hover); color: var(--on-primary);
+}
+.btn-coral, .adoption-view-button { background: var(--accent); color: var(--accent-ink); }
+.btn-coral:hover, .adoption-view-button:hover { background: var(--accent-hover); color: var(--accent-ink); }
+.btn-outline, .publication-scope-btn { color: var(--primary-dark); border-color: var(--secondary); }
+.btn-outline { background: var(--surface-aqua); }
+.btn-outline:hover, .publication-scope-btn:not(.active):hover { background: var(--surface-green); }
+.btn-google { background: var(--surface); border: 1px solid var(--line); color: var(--ink); }
+.btn-google:hover { background: var(--primary-soft); }
+.adoption-owner-actions button, .photo-previews button { color: var(--ink); border-color: var(--line); }
+.adoption-owner-actions [data-edit-publication]:is(:hover, :focus-visible),
+.adoption-owner-actions .action-reactivate:is(:hover, :focus-visible) {
+  background: var(--primary); color: var(--on-primary);
+}
+.adoption-owner-actions .action-adopt:is(:hover, :focus-visible) {
+  background: var(--sage-strong); color: var(--on-primary);
+}
+[data-delete-pet].btn, [data-delete-publication].btn,
+.adoption-owner-actions [data-delete-publication]:is(:hover, :focus-visible),
+.photo-previews button:is(:hover, :focus-visible), .admin-btn-danger {
+  background: var(--danger); color: var(--on-primary);
+}
+[data-delete-pet].btn:hover, [data-delete-publication].btn:hover,
+.admin-btn-danger:hover { background: var(--danger-hover); }
+.profile-photo-remove, .admin-logout { color: var(--danger); }
+.profile-photo-remove:disabled { color: var(--muted); }
+.modal-close { color: var(--muted); }
+#adoption-detail-close, #btn-cerrar-detalle-mascota, #btn-cancelar-modal,
+#publication-close, #contact-close, #google-password-close, #home-detail-close {
+  background: var(--primary) !important; color: var(--on-primary) !important;
+}
+#adoption-detail-close:hover, #btn-cerrar-detalle-mascota:hover, #btn-cancelar-modal:hover,
+#publication-close:hover, #contact-close:hover, #google-password-close:hover, #home-detail-close:hover {
+  background: var(--primary-hover) !important;
+}
+
+/* Menta para bienestar; coral y melocotón para avisos y detalles cálidos. */
+.tag, .adoption-age, .pet-quick-info span, .pet-card-catalog .pet-species-label,
+.publication-status, .home-detail-status, .form-message, .success-banner,
+.security-step .security-verified, .account-google-lock .guide-pill {
+  background: var(--sage-soft); color: var(--sage-strong); border-color: var(--sage);
+}
+.pet-card-catalog .pet-species-label, .publication-status, .home-detail-status {
+  background: var(--mint); color: var(--sage-ink);
+}
+.status { color: var(--sage-strong); }
+.status::before { background: var(--sage); }
+.publication-status.inactive, .home-detail-status.inactive {
+  background: var(--soft); color: var(--muted);
+}
+.status.inactive { color: var(--muted); }
+.status.inactive::before { background: var(--muted); }
+.account-tabs button { color: var(--muted); }
+.account-tabs button[aria-selected="true"] { background: var(--sage-soft); color: var(--sage-strong); }
+.account-simulation-note { background: var(--warning-soft); color: var(--warning); border-color: var(--peach); }
+.form-message.error, .error { background: var(--danger-soft); color: var(--danger); }
+
+/* Formularios: lectura nítida y el correo bloqueado sigue distinguiéndose en gris. */
+.auth-form label, .publication-form label, .filter-row label { color: var(--muted); }
+.auth-form input, .auth-form select, .auth-form textarea,
+.publication-form input, .publication-form select, .publication-form textarea,
+.filter-row select { background: var(--sand); color: var(--ink); border-color: var(--line); }
+.filter-search-box input { background: var(--surface) !important; border-color: var(--line) !important; color: var(--ink); }
+.filter-search-box span { color: var(--muted); }
+#profile-name:not(:disabled), #profile-phone:not(:disabled) {
+  background: var(--surface); color: var(--ink); border-color: var(--line);
+}
+
+/* Búsqueda y desplegables con el mismo aspecto en las dos barras de filtros. */
+.toolbar .filter-row .filter-search-box { background: transparent; }
+.toolbar .filter-row :is(input, select) {
+  background: var(--surface-aqua) !important;
+  border: 1px solid var(--secondary) !important;
+  border-radius: var(--radius-md) !important;
+  color: var(--text-primary);
+  font-size: 13px;
+}
+.toolbar .filter-row :is(input, select):not(:disabled):hover {
+  border-color: var(--primary-dark) !important;
+}
+.toolbar .filter-row :is(input, select):focus-visible {
+  border-color: var(--primary-dark) !important;
+  outline: 2px solid var(--primary-dark);
+  outline-offset: 2px;
+}
+.toolbar .filter-row .filter-search-box span { color: var(--text-primary); }
+
+/* Guías educativas: petróleo, azul agua y arena con acentos moderados. */
+.guide-poster-law { background: var(--primary); color: var(--on-primary); }
+.guide-poster-law h3, .guide-pillars strong { color: var(--on-primary); }
+.guide-pillars p { color: var(--on-primary-muted); }
+.guide-poster-law .guide-pill, .pillar-number { background: var(--primary-dark); color: var(--on-primary); }
+.guide-poster-register {
+  background-color: var(--surface-aqua);
+  background-image: linear-gradient(145deg, var(--sand), var(--surface-aqua));
+  color: var(--ink);
+}
+.guide-poster-register .guide-pill { background: var(--accent); color: var(--accent-ink); }
+.guide-poster-register h3 span { background: var(--primary); color: var(--on-primary); }
+.register-animals > span { background: var(--accent); }
+.register-animals > span:first-child { background: var(--primary); }
+.register-steps b { background: var(--surface); color: var(--primary); }
+
+/* Administración: la misma jerarquía y estados que en el sitio público. */
+.admin-login-card, .admin-sidebar, .admin-stat-card, .admin-record-card,
+.admin-empty, .admin-dialog, .admin-table-wrap {
+  background: var(--surface); border-color: var(--line);
+}
+.admin-login-art, .admin-nav button[aria-current="page"], .admin-account-avatar,
+.admin-user-avatar, .admin-shortcuts article, .admin-users-table th {
+  background: var(--sage-soft); border-color: var(--line);
+}
+.admin-shortcuts article + article { background: var(--sand); border-color: var(--line); }
+.admin-nav button { color: var(--ink); }
+.admin-nav button:hover { background: var(--primary-soft); }
+.admin-nav button[aria-current="page"] { color: var(--primary); box-shadow: inset 3px 0 var(--sage); }
+.admin-stat-icon { background: var(--surface-aqua); color: var(--secondary); }
+.admin-stat-coral, .admin-pill { background: var(--accent-soft); color: var(--accent-strong); }
+.admin-login-intro > p, .admin-login-art small, .admin-login-card > p,
+.admin-login-card label, .admin-sidebar-label, .admin-account #admin-account-email,
+.admin-workspace-heading p:not(.admin-eyebrow), .admin-stat-card h2, .admin-stat-card > p,
+.admin-stat-breakdown span, .admin-updated-at, .admin-shortcuts p, .admin-loading,
+.admin-user-search label, .admin-page-size, .admin-record-count, .admin-record-body > p,
+.admin-pagination > span, .admin-confirm-dialog > p, .admin-detail-field dt,
+.admin-article-dialog label, .admin-optional, .admin-field-help { color: var(--muted); }
+.admin-account strong, .admin-card-owner strong, .admin-detail-field dd,
+.admin-user-identity strong, .admin-users-table td { color: var(--ink); }
+.admin-stat-breakdown, .admin-card-owner, .admin-users-table td,
+.admin-logout { border-color: var(--line); }
+.admin-login-card input, .admin-user-search input, .admin-page-size select,
+.admin-article-dialog input:not([type="checkbox"]), .admin-article-dialog textarea {
+  background: var(--soft); color: var(--ink); border-color: var(--line);
+}
+.admin-record-image, .admin-detail-gallery, .admin-article-preview { background: var(--soft); color: var(--muted); }
+.admin-feedback { background: var(--surface-green); color: var(--primary-dark); border-color: var(--mint); }
+.admin-status { background: var(--mint); color: var(--sage-ink); }
+.admin-status[data-state="inactive"] { background: var(--soft); color: var(--muted); }
+.admin-status[data-state="draft"] { background: var(--accent-soft); color: var(--accent-strong); }
+.admin-feedback[data-kind="error"], .admin-load-error {
+  background: var(--danger-soft); color: var(--danger); border-color: var(--danger-line);
+}
+.admin-btn-danger-outline { background: var(--surface); color: var(--danger); border-color: var(--danger-line); }
+.admin-btn-danger-outline:hover { background: var(--danger-soft); }
+.admin-confirm-dialog .admin-confirm-note { color: var(--danger); }
+.admin-dialog-close { background: var(--soft); color: var(--ink); }
+.admin-dialog::backdrop, .admin-menu-backdrop { background: rgb(36 91 96 / 40%); }
+.admin-spinner { border-color: var(--line); border-top-color: var(--primary); }
+
+/* Volúmenes orgánicos sin cambiar el tamaño ni la distribución de las fichas. */
+.pet-card, .home-card, .notice-card, .adoption-card, .pet-guide,
+.info-grid article, .info-source-links a, .admin-stat-card, .admin-record-card,
+.admin-shortcuts article, .admin-empty, .empty-state {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+.welcome-care, .info-banner-card, .admin-login-card, .admin-login-art,
+.modal-box, .admin-dialog { border-radius: var(--radius-xl); }
+.modal-box, .admin-dialog, .admin-login-card { box-shadow: var(--shadow-md); }
+.pet-card:hover, .home-card:hover, .adoption-card:hover,
+.admin-record-card:hover, .pet-guide:hover { box-shadow: var(--shadow-md); }
+.btn, .adoption-view-button, .publication-scope-btn,
+.account-menu button, .admin-nav button, .security-options button {
+  border-radius: var(--radius-md); transition: var(--transition);
+}
+.auth-form input, .auth-form select, .auth-form textarea,
+.publication-form input, .publication-form select, .publication-form textarea,
+.admin-login-card input, .admin-article-dialog input:not([type="checkbox"]),
+.admin-article-dialog textarea { border-radius: var(--radius-md); }
+input::placeholder, textarea::placeholder { color: var(--text-secondary); opacity: 1; }
+input[type="checkbox"], .admin-checkbox input { accent-color: var(--primary); }
+.search-box { background: var(--surface); border-color: var(--border); }
+.search-box input, .search-box span, .account-menu { color: var(--text-secondary); }
+.account-menu button { background: var(--surface-aqua); color: var(--primary-dark); }
+.adoption-detail-grid > div { background: var(--sand); border-radius: var(--radius-md); }
+.adoption-detail-kicker { color: var(--primary-dark); }
+.pet-carousel-controls button, .pet-carousel-controls span { color: var(--primary-dark); box-shadow: var(--shadow-sm); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .adoption-view-button, .publication-scope-btn, .pet-card, .home-card,
+  .adoption-card, .pet-guide, .admin-record-card, .admin-nav button,
+  .security-options button, .account-menu button { transition: none; }
+}

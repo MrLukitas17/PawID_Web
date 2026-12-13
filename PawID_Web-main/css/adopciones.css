@@ -1,0 +1,133 @@
+/* Catálogo de adopciones. Los demás apartados conservan sus estilos. */
+#view-adopciones {
+  --adoption-filter-border: #438187;
+  --adoption-mint-gradient: linear-gradient(135deg, #8FE6BE 0%, #61D5A5 100%);
+  --adoption-mint-ink: #173E32;
+}
+#view-adopciones .adoption-shell { width: min(1060px, calc(100% - 40px)); padding: 28px 0 60px; }
+.adoption-symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+.adoption-icon { display: inline-block; width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.adoption-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+#view-adopciones .adoption-hero { display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); margin-bottom: 24px; min-height: 300px; }
+#view-adopciones .adoption-hero-copy { padding: clamp(22px, 3.3vw, 40px); background: var(--surface-green); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+#view-adopciones .adoption-eyebrow { margin: 0 0 15px; font-size: 11px; font-weight: 700; letter-spacing: .035em; color: var(--primary-dark); line-height: 1.5; }
+#view-adopciones .adoption-hero h1 { color: var(--text-primary); font-size: clamp(25px, 3vw, 36px); line-height: 1.2; letter-spacing: -.025em; margin: 0 0 16px; max-width: 440px; }
+#view-adopciones .adoption-hero-copy > p:not(.adoption-eyebrow) { font-size: 15px; line-height: 1.65; color: var(--text-secondary); margin: 0 0 20px; max-width: 420px; }
+.adoption-hero-note { display: inline-flex; align-items: center; gap: 8px; color: var(--primary-dark); font-size: 12px; font-weight: 700; line-height: 1.5; }
+.adoption-hero-note .adoption-icon { width: 17px; height: 17px; }
+.adoption-hero-media { min-width: 0; display: grid; place-items: center; background: var(--surface); }
+.adoption-hero-media img { display: block; width: 100%; height: 100%; max-height: 320px; object-fit: contain; object-position: center bottom; }
+.adoption-saved-toggle { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--primary-dark); display: grid; place-items: center; box-shadow: var(--shadow-sm); }
+.adoption-saved-toggle:hover { background: var(--surface-aqua); }
+.adoption-saved-toggle[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.adoption-saved-toggle[aria-pressed="true"] .adoption-icon { fill: currentColor; }
+#adoption-favorites-count { position: absolute; right: -4px; top: -4px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-size: 10px; display: grid; place-items: center; }
+
+#view-adopciones .adoption-discovery { display: block; padding: 22px; background: var(--surface); border: 1px solid var(--aqua); border-radius: var(--radius-lg); margin: 0 0 22px; }
+#view-adopciones .adoption-discovery h2 { display: flex; align-items: center; gap: 9px; color: var(--primary-dark); font-size: 18px; line-height: 1.4; margin: 0 0 16px; }
+#view-adopciones .adoption-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px 18px; align-items: end; }
+#view-adopciones .adoption-filters label { font-size: 13px; font-weight: 400; min-width: 0; }
+#view-adopciones .adoption-filters :is(input, select) {
+  background: #fff !important;
+  border-color: var(--adoption-filter-border) !important;
+}
+#view-adopciones .adoption-filters :is(input, select):focus {
+  background: #fff !important;
+  border-color: var(--primary-dark) !important;
+}
+#view-adopciones .adoption-search-wide, #view-adopciones .adoption-specific-species { grid-column: 1 / -1; }
+#view-adopciones .adoption-search-wide .filter-search-box { margin-top: 0; }
+#view-adopciones .adoption-search-wide input { padding: 0 14px 0 42px !important; height: 46px !important; }
+#view-adopciones .adoption-search-wide .filter-search-box > span { right: auto; left: 14px; display: flex; }
+#view-adopciones .adoption-filters input:not(#adoption-search) { margin-top: 6px; }
+.adoption-species-tabs { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.adoption-species-tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px; min-height: 40px; border: 0; border-radius: 999px; color: var(--adoption-filter-border); background: #fff; box-shadow: inset 0 0 0 1px var(--adoption-filter-border); font-size: 13px; font-weight: 700; transition: var(--transition); }
+.adoption-species-tabs button:hover { background: #fff; }
+.adoption-filter-actions { grid-column: 2 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 18px; }
+#adoption-clear-filters { min-height: 42px; padding: 8px 0; border: 0; background: transparent; color: var(--primary-dark); font-size: 13px; text-align: left; text-underline-offset: 4px; }
+#adoption-clear-filters:hover { text-decoration: underline; }
+#adoption-apply-filters { min-height: 42px; padding: 10px 16px; font-size: 14px; }
+#view-adopciones .adoption-owner-controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 0 20px; }
+#view-adopciones .adoption-owner-controls .btn { font-size: 13px; min-height: 40px; padding: 10px 15px; }
+
+.adoption-list-header { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 17px; }
+.adoption-list-header > div { min-width: 0; }
+#adoption-results-title { margin: 0 0 7px; color: var(--text-primary); font-size: 24px; line-height: 1.3; letter-spacing: -.025em; scroll-margin-top: 85px; }
+#adoption-result-count { color: var(--text-secondary); font-size: 13px; line-height: 1.5; margin: 0; }
+.adoption-sort { flex-shrink: 0; }
+.adoption-sort select { display: block; max-width: 100%; min-height: 42px; width: 165px; padding: 10px 12px; background: var(--background); color: var(--text-secondary); border: 1px solid var(--aqua); border-radius: var(--radius-sm); font-size: 13px; }
+#view-adopciones #adoption-status-message { margin: 0 0 14px; font-size: 12px; }
+#view-adopciones #adoption-status-message.adoption-status-note { background: transparent; padding: 0; color: var(--text-secondary); }
+
+#view-adopciones .adoption-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+#view-adopciones .adoption-card { height: 444px; min-height: 444px; border-radius: var(--radius-lg); background: var(--surface); border-color: var(--border); box-shadow: var(--shadow-sm); }
+#view-adopciones .adoption-card-image { height: 184px; flex: 0 0 184px; background: var(--surface-aqua); }
+#view-adopciones .adoption-card-image img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+#view-adopciones .adoption-card-body { padding: 14px; min-height: 0; }
+#view-adopciones .adoption-card-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 9px; height: auto; min-height: 43px; }
+#view-adopciones .adoption-card-title-row > div { flex: 1; min-width: 0; }
+#view-adopciones .adoption-card h2 { color: var(--text-primary); font-size: 21px; line-height: 25px; margin: 0; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#view-adopciones .adoption-breed { font-size: 12px; line-height: 16px; margin: 3px 0 0; color: var(--text-secondary); }
+.adoption-favorite { flex-shrink: 0; width: 30px; height: 30px; display: grid; place-items: center; padding: 6px; border: 0; border-radius: 50%; background: transparent; color: var(--primary-dark); }
+.adoption-favorite:hover { background: var(--surface-green); }
+.adoption-favorite[aria-pressed="true"] .adoption-icon { fill: var(--accent); }
+.adoption-card-quick { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 6px 0; min-height: 21px; }
+#view-adopciones .adoption-card-quick .adoption-type-badge { position: static; display: inline-flex; background: var(--mint); color: var(--sage-ink); font-size: 11px; line-height: 15px; font-weight: 400; padding: 3px 6px; border-radius: 999px; }
+#view-adopciones .adoption-card-quick .adoption-age { display: inline-flex; background: var(--sand); color: var(--text-secondary); font-size: 11px; line-height: 15px; font-weight: 400; padding: 3px 6px; margin: 0; }
+#view-adopciones .adoption-description { margin: 0 0 7px; height: 32px; min-height: 32px; max-height: 32px; color: var(--text-secondary); font-size: 13px; line-height: 16px; -webkit-line-clamp: 2; line-clamp: 2; }
+#view-adopciones .adoption-card-meta { height: 50px; min-height: 50px; display: grid; align-content: start; gap: 4px; margin-bottom: 7px; color: var(--text-secondary); font-size: 12px; line-height: 14px; }
+#view-adopciones .adoption-card-meta > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.adoption-card-footer { flex-shrink: 0; margin-top: auto; border-top: 1px solid var(--border); padding-top: 10px; }
+#view-adopciones .adoption-view-button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; margin: 0; min-height: 40px; height: 40px; padding: 10px 12px; font-size: 13px; border-radius: var(--radius-md); }
+#view-adopciones .adoption-species-tabs button[aria-pressed="true"],
+#view-adopciones #new-adoption,
+#view-adopciones #new-adoption:hover,
+#view-adopciones .adoption-view-button,
+#view-adopciones .adoption-view-button:hover {
+  background: var(--adoption-mint-gradient);
+  color: var(--adoption-mint-ink);
+}
+.adoption-view-button > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.adoption-view-button .adoption-icon { width: 15px; height: 15px; }
+#view-adopciones .adoption-card:has(.adoption-owner-actions:not([aria-hidden="true"])) { height: 544px; min-height: 544px; }
+#view-adopciones .adoption-owner-actions:not([aria-hidden="true"]) { flex-shrink: 0; }
+#view-adopciones .adoption-empty { grid-column: 1 / -1; }
+.adoption-design-empty button { margin-top: 10px; }
+
+@media (max-width: 900px) {
+  #view-adopciones .adoption-hero h1 { font-size: 28px; }
+  #view-adopciones .adoption-hero-copy { padding: 24px; }
+  #view-adopciones .adoption-hero-copy > p:not(.adoption-eyebrow) { font-size: 14px; }
+  #view-adopciones .adoption-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  #view-adopciones .adoption-shell { width: calc(100% - 28px); padding-top: 18px; }
+  #view-adopciones .adoption-hero { min-height: 250px; grid-template-columns: 1.1fr .9fr; }
+  #view-adopciones .adoption-hero-copy { padding: 19px 16px; }
+  .adoption-hero-media img { object-fit: cover; object-position: center; }
+  #view-adopciones .adoption-hero h1 { font-size: 21px; line-height: 1.2; margin-bottom: 12px; }
+  #view-adopciones .adoption-eyebrow { font-size: 9px; margin-bottom: 10px; }
+  #view-adopciones .adoption-hero-copy > p:not(.adoption-eyebrow) { font-size: 12px; line-height: 1.55; margin-bottom: 12px; }
+  .adoption-hero-note { font-size: 11px; gap: 5px; }
+  .adoption-hero-note .adoption-icon { width: 13px; height: 13px; }
+  .adoption-saved-toggle { width: 33px; height: 33px; top: 10px; right: 10px; }
+  #view-adopciones .adoption-discovery { padding: 16px; }
+  #view-adopciones .adoption-discovery h2 { font-size: 16px; }
+  #view-adopciones .adoption-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+  .adoption-species-tabs { gap: 6px; }
+  .adoption-species-tabs button { min-height: 38px; padding: 9px 11px; font-size: 12px; gap: 5px; }
+  .adoption-species-tabs .adoption-icon { width: 16px; height: 16px; }
+  .adoption-filter-actions { grid-column: 1 / -1; gap: 12px; }
+  .adoption-list-header { align-items: flex-start; gap: 10px; }
+  #adoption-results-title { font-size: 21px; }
+  #adoption-result-count { font-size: 12px; }
+  .adoption-sort select { width: 140px; font-size: 12px; padding: 10px 8px; }
+  #view-adopciones .adoption-owner-controls { align-items: stretch; flex-direction: column; }
+  #view-adopciones .adoption-owner-controls .toolbar-actions { justify-content: flex-start; }
+  #view-adopciones .adoption-owner-controls .btn { width: auto; }
+  #view-adopciones .adoption-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adoption-species-tabs button { transition: none; }
+}

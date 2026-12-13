@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "PawID: abrir Inicio",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:5500/templates/index.html",
+      "webRoot": "${workspaceFolder}/PawID_Web-main",
+      "preLaunchTask": "PawID: iniciar servidor local"
+    }
+  ]
+}

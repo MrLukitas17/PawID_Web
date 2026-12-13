@@ -8,6 +8,8 @@ $html = [IO.File]::ReadAllText((Join-Path $projectRoot 'templates/index.html'))
 $html = [regex]::Replace($html, '<link rel="stylesheet" href="([^"?]+)[^""]*"[^>]*>', {param($match) '<style>' + [IO.File]::ReadAllText((Join-Path $projectRoot $match.Groups[1].Value.TrimStart('/'))) + '</style>'})
 $html = $html.Replace('</head>', '<style>* { transition: none !important; animation: none !important; scroll-behavior: auto !important; }</style></head>')
 $mock = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'browser-mocks.js'))
+$pawArticleSeed=[IO.File]::ReadAllText((Join-Path $projectRoot 'tests/fixtures/articulos-inicio.json'))
+$mock += [Environment]::NewLine + [IO.File]::ReadAllText((Join-Path $projectRoot 'tests/articulos-mocks.js')).Replace('/*fixture*/[]',$pawArticleSeed)
 $html = [regex]::Replace($html, '<script src="([^"]+)"[^>]*></script>', {
   param($match)
   $src = $match.Groups[1].Value

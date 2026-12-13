@@ -92,9 +92,9 @@
   const all = selector => Array.from(document.querySelectorAll(selector));
   const SECTIONS = {
     dashboard: {title: 'Resumen general', description: 'Una mirada a las publicaciones de la comunidad.'},
-    adopciones: {title: 'Adopciones', description: 'Revisa y modera las publicaciones de adopción.', action: 'listar_adopciones', noun: 'publicaciones'},
-    hogares: {title: 'Hogares temporales', description: 'Consulta los espacios de acogida y su disponibilidad.', action: 'listar_hogares', noun: 'hogares'},
-    articulos: {title: 'Artículos', description: 'Crea y mantén el contenido informativo del sitio.', action: 'listar_articulos', noun: 'artículos'}
+    adopciones: {title: 'Adopciones', description: 'Revisa y modera las publicaciones de adopción.', action: 'listar_adopciones', noun: 'publicaciones', icon: '🐾'},
+    hogares: {title: 'Hogares temporales', description: 'Consulta los espacios de acogida y su disponibilidad.', action: 'listar_hogares', noun: 'hogares', icon: '🏠'},
+    articulos: {title: 'Artículos', description: 'Crea y mantén el contenido informativo del sitio.', action: 'listar_articulos', noun: 'artículos', icon: '📄'}
   };
   const DELETE_ACTIONS = {adopciones: 'eliminar_adopcion', hogares: 'eliminar_hogar', articulos: 'eliminar_articulo'};
   const state = {authorized: false, identity: null, section: 'dashboard', page: 1, size: 12,
@@ -283,12 +283,28 @@
     image.addEventListener('error', () => { image.hidden = true; });
     return image;
   }
+  function articleLinkURL(value) {
+    return typeof value === 'string' && /^https?:\/\//i.test(value.trim()) ? imageURL(value, config, false) : '';
+  }
+  function articleLink(value) {
+    const url = articleLinkURL(value);
+    if (!url) return null;
+    const link = node('a', 'admin-article-source', 'Abrir enlace del artículo ↗');
+    link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+    return link;
+  }
+  function announceArticles() {
+    if (!window.BroadcastChannel) return;
+    const channel = new BroadcastChannel('pawid-articulos-publicados');
+    channel.postMessage({type: 'updated'}); channel.close();
+  }
   function renderRecords() {
     const container = $('#admin-records'), section = state.section;
     container.replaceChildren(); container.className = '';
     const singular = {adopciones: 'publicación', hogares: 'hogar', articulos: 'artículo'};
     $('#admin-record-count').textContent = countText(state.total) + ' ' + (state.total === 1 ? singular[section] : SECTIONS[section].noun) + ' en total';
     if (!state.items.length) {
+      $('#admin-empty-icon').textContent = SECTIONS[section].icon;
       $('#admin-empty-title').textContent = 'Todavía no hay ' + SECTIONS[section].noun;
       $('#admin-empty-description').textContent = section === 'articulos' ? 'Crea el primer artículo informativo de PawID.' : 'Los registros aparecerán aquí cuando estén disponibles.';
       $('#admin-empty').hidden = false;
@@ -299,7 +315,7 @@
         if (section !== 'hogares') {
           const cover = node('div', 'admin-record-image'), urls = photos(row, section);
           if (urls.length) cover.append(imageElement(urls[0], recordName(row, section)));
-          else { cover.textContent = '🐾'; cover.setAttribute('aria-label', 'Sin fotografía'); }
+          else { cover.textContent = SECTIONS[section].icon; cover.setAttribute('aria-label', 'Sin fotografía'); }
           card.append(cover);
         }
         const body = node('div', 'admin-record-body'), [status, statusClass] = statusFor(row, section);
@@ -309,16 +325,22 @@
         if (section === 'hogares') body.append(node('p', '', [row.comuna, row.region].filter(Boolean).join(' · ') || 'Ubicación sin informar'), node('p', '', 'Acoge: ' + valueText(row.especie) + ' · Tamaño: ' + valueText(row['tamaño'])));
         if (section === 'articulos') body.append(node('p', '', 'Actualizado: ' + displayDate(row.updated_at)));
         body.append(node('p', 'admin-card-description', valueText(section === 'articulos' ? row.contenido : row.descripcion)));
+
         if (section !== 'articulos') {
           const owner = node('p', 'admin-card-owner'); owner.append(node('strong', '', 'Responsable: '), document.createTextNode(ownerName(row))); body.append(owner);
         }
         const actions = node('div', 'admin-card-actions');
-        const detail = button('Ver ficha', 'btn-outline', () => openDetail(row, section)); detail.dataset.action = 'detail'; actions.append(detail);
+        const detail = button(section === 'articulos' ? 'Ver artículo' : 'Ver ficha', 'btn-outline', () => openDetail(row, section)); detail.dataset.action = 'detail'; actions.append(detail);
         if (section === 'articulos') { const edit = button('Editar', 'btn-green', () => openEditor(row)); edit.dataset.action = 'edit'; actions.append(edit); }
         if (Object.hasOwn(DELETE_ACTIONS, section)) {
           const remove = button('Eliminar', 'admin-btn-danger-outline', () => confirmDelete(row, section)); remove.dataset.action = 'delete'; actions.append(remove);
         }
-        body.append(actions); card.append(body); container.append(card);
+        if (section === 'articulos') {
+          const footer = node('div', 'admin-article-footer'), link = articleLink(row.url_fuente);
+          if (link) footer.append(link);
+          footer.append(actions); body.append(footer);
+        } else body.append(actions);
+        card.append(body); container.append(card);
       });
     }
     const pages = Math.max(1, Math.ceil(state.total / state.size));
@@ -336,6 +358,9 @@
     if (!state.authorized) return;
     $('#admin-detail-title').textContent = recordName(row, section);
     $('#admin-detail-type').textContent = SECTIONS[section].title;
+    const closeLabel = section === 'articulos' ? 'Cerrar artículo' : 'Cerrar ficha';
+    $('#admin-detail-done').textContent = closeLabel;
+    $('#admin-detail-close').setAttribute('aria-label', closeLabel);
     const content = $('#admin-detail-body'); content.replaceChildren();
     const urls = photos(row, section);
     if (urls.length) {
@@ -360,6 +385,7 @@
     detailField(grid, 'Registro', displayDate(row.created_at));
     if (row.updated_at) detailField(grid, 'Última modificación', displayDate(row.updated_at));
     detailField(grid, 'Identificador', row.id, true);
+    if (section === 'articulos') { const link = articleLink(row.url_fuente); if (link) content.append(link); }
     content.append(grid); $('#admin-detail-dialog').showModal();
   }
   function confirmDelete(row, section) {
@@ -386,6 +412,7 @@
       $('#admin-confirm-dialog').close(); state.pendingDelete = null;
       state.page = Math.min(state.page, Math.max(1, Math.ceil((state.total - 1) / state.size)));
       feedback(pending.section === 'articulos' ? 'Artículo eliminado correctamente.' : 'Publicación eliminada correctamente.');
+      if (pending.section === 'articulos') announceArticles();
       await loadCurrent();
     } catch (error) {
       if (epoch === state.epoch && state.authorized) message($('#admin-confirm-error'), error.message, true);
@@ -397,6 +424,13 @@
     image.hidden = !url;
     if (url) image.src = url; else image.removeAttribute('src');
   }
+  function previewArticleLink() {
+    const field = $('#admin-article-source'), preview = $('#admin-article-link-preview');
+    const value = field.value.trim(), url = articleLinkURL(value);
+    field.setCustomValidity(value && !url ? 'Usa un enlace completo con HTTP o HTTPS, sin usuario ni contraseña.' : '');
+    preview.hidden = !url;
+    if (url) preview.href = url; else preview.removeAttribute('href');
+  }
   function openEditor(row = null) {
     if (!state.authorized) return;
     state.editing = row?.id || null;
@@ -405,8 +439,9 @@
     $('#admin-article-name').value = row?.titulo || '';
     $('#admin-article-content').value = row?.contenido || '';
     $('#admin-article-image').value = row?.imagen_url || '';
+    $('#admin-article-source').value = row?.url_fuente || '';
     $('#admin-article-published').checked = row?.publicado === true;
-    editorBusy(false); previewArticle(); $('#admin-article-dialog').showModal();
+    editorBusy(false); previewArticle(); previewArticleLink(); $('#admin-article-dialog').showModal();
   }
   function editorBusy(busy) {
     state.saving = busy; $('#admin-article-fields').disabled = busy;
@@ -418,6 +453,7 @@
     if (!state.authorized || state.saving || !$('#admin-article-form').reportValidity()) return;
     const editing = state.editing, epoch = state.epoch;
     const article = {titulo: $('#admin-article-name').value.trim(), contenido: $('#admin-article-content').value.trim(),
+      url_fuente: $('#admin-article-source').value.trim() || null,
       imagen_url: $('#admin-article-image').value.trim() || null, publicado: $('#admin-article-published').checked};
     if (!article.titulo || !article.contenido) { message($('#admin-article-error'), 'Completa el título y el contenido del artículo.', true); return; }
     editorBusy(true); message($('#admin-article-error'), '');
@@ -426,6 +462,7 @@
       if (epoch !== state.epoch || !state.authorized) return;
       $('#admin-article-dialog').close(); state.editing = null; state.page = 1;
       feedback(editing ? 'Artículo actualizado correctamente.' : 'Artículo creado correctamente.');
+      announceArticles();
       await loadCurrent();
     } catch (error) {
       if (epoch === state.epoch && state.authorized) message($('#admin-article-error'), error.message, true);
@@ -498,6 +535,7 @@
   $('#admin-article-dialog').addEventListener('cancel', event => { if (state.saving) event.preventDefault(); });
   $('#admin-article-form').addEventListener('submit', saveArticle);
   $('#admin-article-image').addEventListener('input', previewArticle);
+  $('#admin-article-source').addEventListener('input', previewArticleLink);
   $('#admin-article-preview').addEventListener('error', () => { $('#admin-article-preview').hidden = true; });
   window.addEventListener('hashchange', () => { if (state.authorized) navigate(Object.hasOwn(SECTIONS, location.hash.slice(1)) ? location.hash.slice(1) : 'dashboard'); });
   window.addEventListener('pageshow', event => { if (event.persisted) { showLogin(); loginBusy(true); authorize().catch(error => showLogin(error.message, true)); } });

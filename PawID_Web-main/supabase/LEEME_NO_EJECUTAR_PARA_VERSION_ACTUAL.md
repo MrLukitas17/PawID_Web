@@ -1,7 +1,9 @@
-> Documento histórico anterior al cambio del 28/10/2026. Para la integración actual consultar CONECTAR_SUPABASE.md; no seguir las migraciones de esta guía.
+# Historial SQL y fuentes de Supabase
 
-Estos SQL y funciones son archivos preparados para una alternativa de backend que NO usa la versión actual de la web.
+La integración actual se describe en [CONECTAR_SUPABASE.md](../CONECTAR_SUPABASE.md) y las instrucciones de uso están en [README.md](../README.md).
 
-Por indicación del usuario, no se aplicarán cambios de estructura, configuración, funciones o políticas al Supabase compartido. No ejecutar estos archivos ni desplegar las funciones para iniciar sesión con la versión actual.
+Las funciones de functions/ son fuentes de componentes del sitio. Las copias de dashboard/ se generan con los scripts de preparación para el mantenimiento manual.
 
-Consultar ../LEEME_SIN_CAMBIOS_EN_SUPABASE.md. Las operaciones normales de la web utilizan las tablas y el bucket originales.
+Los SQL representan distintas etapas del proyecto. No se ejecutan automáticamente y no deben aplicarse de nuevo solo para iniciar la web. Revisar el esquema e historial remotos antes de cualquier uso.
+
+La limpieza local conserva estos archivos y no despliega funciones ni modifica tablas, relaciones o políticas.

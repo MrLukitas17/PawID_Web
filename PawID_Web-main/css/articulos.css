@@ -1,0 +1,18 @@
+/* Contenido del inicio administrado desde Artículos. */
+.pawid-visual .home-articles-feedback { color: #365c54; font-size: 15px; line-height: 1.6; margin: 0 0 18px; }
+.pawid-visual #home-articles-retry { margin: 0 0 20px; }
+.pawid-visual .guide-poster-article { background: linear-gradient(145deg, #fff, #f3fff8); }
+.pawid-visual .guide-poster-article .guide-pill { background: #d9f8e7; color: #15584b; }
+.pawid-visual .guide-poster-article .article-intro { margin: 0; color: #24434d; line-height: 1.6; font-size: 15px; white-space: pre-line; }
+.pawid-visual .guide-poster-article .article-intro { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.pawid-visual #home-articles :is(h3,strong,p,summary,a) { overflow-wrap: anywhere; }
+.pawid-visual #home-articles li > div { min-width: 0; }
+.pawid-visual #home-articles .guide-poster-register > h3 { max-width: calc(100% - 66px); }
+.pawid-visual .guide-article-image { display: block; width: 100%; height: 210px; object-fit: contain; background: #fff; border-radius: 14px; margin: 18px 0 0; }
+.pawid-visual .guide-article-image[hidden] { display: none; }
+.pawid-visual .guide-poster-article > .guide-direct-link { margin-top: 20px; }
+.pawid-visual .article-paragraph { margin: 0 0 14px; color: inherit; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+.pawid-visual .article-paragraph:last-child { margin-bottom: 0; }
+.pawid-visual .article-paragraph a { color: inherit; font-weight: 800; }
+.pawid-visual .guide-poster-article .guide-pillars li { padding: 12px; border: 1px solid #cfe8da; border-radius: 14px; background: #f2fcf6; }
+.pawid-visual .guide-poster-article .guide-pillars :is(strong,p) { color: #164d47; }

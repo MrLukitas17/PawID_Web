@@ -1050,7 +1050,7 @@ window.addEventListener("hashchange", () => {
 
 
 
-  if (["login","mascotas","adopciones","hogares","registro"].includes(hash)) showView(hash);
+  if (["login","mascotas","adopciones","hogares","registro"].includes(hash) && !document.getElementById("view-" + hash)?.classList.contains("active-view")) showView(hash);
 
 
 
@@ -1565,6 +1565,8 @@ function refreshPetsView() {
 
 
     panel.hidden = true;
+    petLoadVersion++; mascotasUsuario = [];
+    const previous = $("#lista-mascotas"); if (previous) { previous.replaceChildren(); delete previous.dataset.ownerId; }
 
 
 
@@ -1584,7 +1586,7 @@ function refreshPetsView() {
 
 
 
-  cargarMascotas(currentUser.id);
+  const loading = cargarMascotas(currentUser.id);
 
 
 
@@ -1616,10 +1618,12 @@ function refreshPetsView() {
 
 
 
+  return loading;
 }
 
 
 
+let petLoadVersion = 0;
 async function cargarMascotas(userId) {
 
 
@@ -1632,7 +1636,9 @@ async function cargarMascotas(userId) {
 
 
 
-  list.innerHTML = `<div class="empty-state"><p>Cargando tus mascotas...</p></div>`;
+  const loadVersion = ++petLoadVersion;
+  if (list.dataset.ownerId !== String(userId) || !mascotasUsuario.length) list.innerHTML = `<div class="empty-state"><p>Cargando tus mascotas...</p></div>`;
+  list.dataset.ownerId = String(userId);
 
 
 
@@ -1641,6 +1647,7 @@ async function cargarMascotas(userId) {
 
 
     const data = await pawStore.listPets();
+    if (loadVersion !== petLoadVersion || String(currentUser?.id) !== String(userId)) return;
 
 
 
@@ -1652,7 +1659,7 @@ async function cargarMascotas(userId) {
 
 
 
-      list.innerHTML = `<div class="empty-state"><div class="empty-icon">🐾</div><h3>Aún no tienes mascotas registradas</h3><p>Registra tu primera mascota para verla en este panel.</p><a class="btn btn-green" href="/templates/registrar-mascota.html">Registrar mascota</a></div>`;
+      list.innerHTML = `<div class="empty-state"><div class="empty-icon">🐾</div><h3>Aún no tienes mascotas registradas</h3><p>Registra tu primera mascota para verla en este panel.</p></div>`;
 
 
 
@@ -1688,7 +1695,7 @@ async function cargarMascotas(userId) {
 
 
 
-              ? `<img src="${escapeAttr(PawPhotos.petImages(m)[0])}" alt="${escapeAttr(m.nombre || "Mascota")}">`
+              ? `<img src="${escapeAttr(PawPhotos.petImages(m)[0])}" alt="${escapeAttr(m.nombre || "Mascota")}" loading="lazy" decoding="async">`
 
 
 
@@ -1820,6 +1827,7 @@ async function cargarMascotas(userId) {
 
 
 
+    if (loadVersion !== petLoadVersion || String(currentUser?.id) !== String(userId)) return;
     list.innerHTML = `<div class="empty-state"><h3>No pudimos cargar tus mascotas</h3><p>${escapeHtml(err.message || "Error desconocido")}</p></div>`;
 
 
@@ -2280,7 +2288,7 @@ function renderAdoptions() {
   if (!items.length) {
     list.innerHTML = adoptionViewMode === "mine"
       ? `<div class="empty-state adoption-empty"><h3>No tienes publicaciones con esos filtros</h3><p>Puedes crear una nueva publicación o limpiar los filtros actuales.</p></div>`
-      : `<div class="empty-state adoption-empty"><h3>No encontramos mascotas con esos filtros</h3><p>Todos los filtros son opcionales. Puedes buscar solo por comuna, especie, raza, tamaño o combinarlos.</p></div>`;
+      : `<div class="empty-state adoption-empty"><h3>No encontramos mascotas</h3></div>`;
     return;
   }
 
@@ -2297,7 +2305,7 @@ function renderAdoptions() {
       <article class="adoption-card ${x.adopted ? "is-inactive" : ""}">
         <div class="adoption-card-image">
           ${primaryImage
-            ? `<img src="${escapeAttr(primaryImage)}" alt="${escapeAttr(x.name || "Mascota")}">`
+            ? `<img src="${escapeAttr(primaryImage)}" alt="${escapeAttr(x.name || "Mascota")}" loading="lazy" decoding="async">`
             : `<div class="adoption-image-placeholder">🐾</div>`}
 
           <span class="adoption-type-badge">${escapeHtml(x.species || "Mascota")}</span>
@@ -2596,7 +2604,7 @@ function renderHomes() {
   if (!items.length) {
     list.innerHTML = homeViewMode === "mine"
       ? `<div class="empty-state"><h3>No tienes publicaciones con esos filtros</h3><p>Puedes ofrecer un nuevo hogar temporal o limpiar los filtros actuales.</p></div>`
-      : `<div class="empty-state"><h3>No encontramos hogares temporales disponibles</h3><p>Todos los filtros son opcionales. Puedes buscar solo por comuna, especie, tamaño o combinar criterios.</p></div>`;
+      : `<div class="empty-state"><h3>No encontramos hogares temporales</h3></div>`;
     return;
   }
 
@@ -2964,6 +2972,25 @@ $("#adoption-show-mine")?.addEventListener("click", () => {
 
   adoptionViewMode = "mine";
   renderAdoptions();
+});
+
+function applyHomeFilters() {
+  renderHomes();
+  const heading = $("#home-results-title");
+  heading?.focus({ preventScroll: true });
+  heading?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+$("#home-apply-filters")?.addEventListener("click", applyHomeFilters);
+$("#home-search")?.addEventListener("keydown", event => {
+  if (event.key === "Enter") { event.preventDefault(); applyHomeFilters(); }
+});
+
+$("#home-clear-filters")?.addEventListener("click", () => {
+  ["#home-search", "#home-species-filter", "#home-size-filter", "#home-region-filter", "#home-comuna-filter"]
+    .forEach(selector => { const field = $(selector); if (field) field.value = ""; });
+  populateCommuneSelect($("#home-comuna-filter"), "", { filter: true, allWhenNoRegion: true });
+  renderHomes();
+  $("#home-search")?.focus({ preventScroll: true });
 });
 
 $("#home-show-all")?.addEventListener("click", () => {

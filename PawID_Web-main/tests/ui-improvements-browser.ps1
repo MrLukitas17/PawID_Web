@@ -4,16 +4,35 @@ $projectRoot=(Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $artifacts=Join-Path $PSScriptRoot 'browser-artifacts'
 New-Item -ItemType Directory -Force -Path $artifacts | Out-Null
 $encoding=New-Object Text.UTF8Encoding($false)
-$logo=[Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $projectRoot 'img/logo-pawid.jpg')))
+function Asset-Data([string]$assetPath){
+  $mime=switch([IO.Path]::GetExtension($assetPath)){'.jpg'{'image/jpeg'} '.png'{'image/png'} '.webp'{'image/webp'} '.svg'{'image/svg+xml'} '.woff2'{'font/woff2'} default{'application/octet-stream'}}
+  return 'data:'+$mime+';base64,'+[Convert]::ToBase64String([IO.File]::ReadAllBytes($assetPath))
+}
 function Read-Preview([string]$relative){
   $content=[IO.File]::ReadAllText((Join-Path $projectRoot $relative))
-  $content=[regex]::Replace($content,'<link rel="stylesheet" href="([^"?]+)[^"]*"[^>]*>',{param($match)'<style>'+[IO.File]::ReadAllText((Join-Path $projectRoot $match.Groups[1].Value.TrimStart('/')))+'</style>'})
-  return $content.Replace('src="/img/logo-pawid.jpg"',('src="data:image/jpeg;base64,'+$logo+'"'))
+  $content=[regex]::Replace($content,'<link rel="stylesheet" href="([^"?]+)[^"]*"[^>]*>',{
+    param($match)
+    $cssPath=Join-Path $projectRoot $match.Groups[1].Value.TrimStart('/')
+    $css=[IO.File]::ReadAllText($cssPath)
+    $css=[regex]::Replace($css,'url\([''"]?([^''")]+)[''"]?\)',{
+      param($asset)
+      $url=$asset.Groups[1].Value
+      if($url.StartsWith('data:') -or $url.StartsWith('https:') -or $url.StartsWith('#')){return $asset.Value}
+      $assetPath=if($url.StartsWith('/')){Join-Path $projectRoot $url.TrimStart('/')}else{Join-Path (Split-Path $cssPath) $url}
+      if(!(Test-Path -LiteralPath $assetPath)){return $asset.Value}
+      return 'url("'+(Asset-Data $assetPath)+'")'
+    })
+    return '<style>'+$css+'</style>'
+  })
+  $content=[regex]::Replace($content,'src="(/img/[^"?]+)"',{param($match)'src="'+(Asset-Data (Join-Path $projectRoot $match.Groups[1].Value.TrimStart('/'))) +'"'})
+  return $content
 }
 $info=Read-Preview 'templates/conocer-mas.html'
 [IO.File]::WriteAllText((Join-Path $artifacts ('info-'+$Width+'.html')),$info,$encoding)
 $html=Read-Preview 'templates/index.html'
 $mock=[IO.File]::ReadAllText((Join-Path $PSScriptRoot 'browser-mocks.js'))+[Environment]::NewLine+[IO.File]::ReadAllText((Join-Path $PSScriptRoot 'ui-improvements-mocks.js'))
+$pawArticleSeed=[IO.File]::ReadAllText((Join-Path $projectRoot 'tests/fixtures/articulos-inicio.json'))
+$mock += [Environment]::NewLine + [IO.File]::ReadAllText((Join-Path $projectRoot 'tests/articulos-mocks.js')).Replace('/*fixture*/[]',$pawArticleSeed)
 $html=[regex]::Replace($html,'<script src="([^"]+)"[^>]*></script>',{
   param($match)
   $src=$match.Groups[1].Value

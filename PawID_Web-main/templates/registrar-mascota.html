@@ -4,21 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Registrar mascota | PawID</title>
-  <link rel="stylesheet" href="/css/styles.css?v=12">
-  <link rel="stylesheet" href="/css/ajustes-ui.css?v=1">
+  <link rel="stylesheet" href="/css/styles.css?v=19">
+  <link rel="stylesheet" href="/css/ajustes-ui.css?v=9">
+  <link rel="stylesheet" href="/css/calma-activa.css?v=2">
+  <meta name="theme-color" content="#006c69">
+  <link rel="stylesheet" href="/fonts/nunito-sans.css?v=1">
+  <link rel="stylesheet" href="/css/referencia-pawid.css?v=25">
 </head>
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="/templates/index.html" aria-label="Inicio"><img class="brand-logo" src="/img/logo-pawid.jpg" alt="PawID, cuidado de perros y gatos" width="44" height="44"></a>
-      <nav class="main-nav">
-        <a class="nav-link" style="text-decoration:none" href="/templates/index.html">Inicio</a>
-        <span class="nav-separator">|</span>
-        <a class="nav-link active" style="text-decoration:none" href="/templates/index.html#mascotas">Mis Mascotas</a>
-      </nav>
-      <div></div>
-    </div>
-  </header>
+<body class="pawid-visual" id="pawid-page-top">
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="/templates/index.html" aria-label="PawID, ir al inicio"><img class="brand-logo" src="/img/logo-pawid.jpg" alt="PawID, cuidado de perros y gatos" width="44" height="44"><span class="brand-wordmark">PawID</span></a><nav class="main-nav" aria-label="Navegación principal"><a class="nav-link" href="/templates/index.html"><svg class="pawid-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg><span>Inicio</span></a><a class="nav-link active" href="/templates/index.html#mascotas"><svg class="pawid-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="6" cy="7" rx="2" ry="2.7"/><ellipse cx="12" cy="4.5" rx="2" ry="2.7"/><ellipse cx="18" cy="7" rx="2" ry="2.7"/><ellipse cx="21" cy="12" rx="1.7" ry="2.2"/><path d="M6.5 16c-3 5 2 6 5.5 4 3.5 2 8.5 1 5.5-4L15 12c-1.5-2-4.5-2-6 0Z"/></svg><span>Mis Mascotas</span></a><a class="nav-link" href="/templates/index.html#adopciones"><svg class="pawid-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 6l-1.1-1.2a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-9.4a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Adopciones</span></a><a class="nav-link" href="/templates/index.html#hogares"><svg class="pawid-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg><span>Hogares Temporales</span></a></nav><div class="topbar-actions"><div class="pawid-notifications"><button class="pawid-notifications-toggle" type="button" aria-label="Novedades de la comunidad" aria-expanded="false" aria-controls="pawid-notifications-panel"><svg class="pawid-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4M12 2v1"/></svg><span class="pawid-notification-dot" hidden></span></button><div id="pawid-notifications-panel" class="pawid-notifications-panel" hidden><h2>Novedades de la comunidad</h2><p class="pawid-notifications-summary">Consulta las publicaciones disponibles en PawID.</p><a href="/templates/index.html#adopciones">Ver mascotas en adopción</a><a href="/templates/index.html#hogares">Ver hogares temporales</a></div></div><a class="account-button" href="/templates/index.html#mascotas" aria-label="Ir a mi cuenta"></a></div></div></header>
 
   <main>
     <section class="register-layout pet-registration-layout">
@@ -30,8 +24,8 @@
       </div>
 
       <div id="register-pet-card" class="register-card" style="width:min(520px,100%)" hidden>
-        <span class="eyebrow">PANEL DE ADMINISTRACIÓN</span>
-        <h1 style="color:#111">Registrar nueva mascota</h1>
+        <div class="pet-register-heading"><span class="eyebrow">GESTIÓN DE MASCOTA</span><a id="pet-register-close" class="pet-register-close" href="/templates/index.html#mascotas" aria-label="Cerrar registro y volver a Mis Mascotas" title="Cerrar registro"><span aria-hidden="true">×</span></a></div>
+        <h1>Registrar nueva mascota</h1>
         <p class="auth-subtitle">Completa los datos principales del perfil.</p>
 
         <form id="formMascota" class="auth-form compact">
@@ -57,8 +51,8 @@
           <label for="raza">RAZA</label>
           <input type="text" id="raza" placeholder="Ej: Mestizo" required>
 
-          <label for="fechaNacimiento">FECHA DE NACIMIENTO</label>
-          <input type="date" id="fechaNacimiento" required>
+          <label for="fechaNacimiento">FECHA DE NACIMIENTO (OPCIONAL)</label>
+          <input type="date" id="fechaNacimiento">
 
           <label for="peso">PESO EN KG (OPCIONAL)</label>
           <input type="number" id="peso" min="0" step="0.1" placeholder="Ej: 8.5">
@@ -88,9 +82,10 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script>
   <script src="/js/config.js?v=15"></script>
-  <script src="/js/photos.js?v=12"></script>
+  <script src="/js/photos.js?v=13"></script>
   <script src="/js/store-legacy.js?v=1"></script>
-  <script src="/js/store.js?v=18"></script>
-  <script src="/js/registrar-mascota.js?v=15"></script>
+  <script src="/js/store.js?v=19"></script>
+  <script src="/js/registrar-mascota.js?v=16"></script>
+  <script src="/js/referencia-pawid.js?v=1"></script>
 </body>
 </html>

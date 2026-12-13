@@ -22,81 +22,28 @@
 
 
 
-  <link rel="stylesheet" href="/css/styles.css?v=16">
+  <link rel="stylesheet" href="/css/styles.css?v=19">
 
 
 
-  <link rel="stylesheet" href="/css/news.css?v=3">
-  <link rel="stylesheet" href="/css/ajustes-ui.css?v=7">
+  <link rel="stylesheet" href="/css/news.css?v=5">
+  <link rel="stylesheet" href="/css/ajustes-ui.css?v=9">
+  <link rel="stylesheet" href="/css/calma-activa.css?v=3">
+  <link rel="stylesheet" href="/css/adopciones.css?v=2">
+  <meta name="theme-color" content="#006c69">
+  <link rel="stylesheet" href="/fonts/nunito-sans.css?v=1">
+  <link rel="stylesheet" href="/css/referencia-pawid.css?v=30">
+  <link rel="stylesheet" href="/css/footer.css?v=6">
+  <link rel="stylesheet" href="/css/articulos.css?v=1">
 </head>
   
 
 
-<body>
+<body class="pawid-visual" id="pawid-page-top">
 
 
 
-  <header class="topbar">
-
-
-
-    <div class="topbar-inner">
-
-
-
-      <button class="brand" type="button" data-view="inicio" aria-label="Ir al inicio">
-
-
-
-        <img class="brand-logo" src="/img/logo-pawid.jpg" alt="PawID, cuidado de perros y gatos" width="44" height="44">
-
-
-
-      </button>
-
-
-
-      <nav class="main-nav" aria-label="Navegación principal">
-
-
-
-        <button class="nav-link active" type="button" data-view="inicio">Inicio</button>
-
-
-
-        <span class="nav-separator">|</span>
-
-
-
-        <button class="nav-link" type="button" data-view="mascotas">Mis Mascotas</button>
-
-
-
-        <span class="nav-separator">|</span>
-
-
-
-        <button class="nav-link" type="button" data-view="adopciones">Adopciones</button>
-
-
-
-        <span class="nav-separator">|</span>
-
-
-
-        <button class="nav-link" type="button" data-view="hogares">Hogares Temporales</button>
-
-
-
-      </nav>
-
-
-
-      <div class="topbar-actions">
-
-
-
-        <button id="account-button" class="account-button" type="button" aria-label="Cuenta de usuario">♙</button>
+  <header class="topbar"><div class="topbar-inner"><button class="brand" type="button" data-view="inicio" aria-label="PawID, ir al inicio"><img class="brand-logo" src="/img/logo-pawid.jpg" alt="PawID, cuidado de perros y gatos" width="44" height="44"><span class="brand-wordmark">PawID</span></button><nav class="main-nav" aria-label="Navegación principal"><button class="nav-link active" type="button" data-view="inicio"><svg class="pawid-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg><span>Inicio</span></button><button class="nav-link" type="button" data-view="mascotas"><svg class="pawid-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="6" cy="7" rx="2" ry="2.7"/><ellipse cx="12" cy="4.5" rx="2" ry="2.7"/><ellipse cx="18" cy="7" rx="2" ry="2.7"/><ellipse cx="21" cy="12" rx="1.7" ry="2.2"/><path d="M6.5 16c-3 5 2 6 5.5 4 3.5 2 8.5 1 5.5-4L15 12c-1.5-2-4.5-2-6 0Z"/></svg><span>Mis Mascotas</span></button><button class="nav-link" type="button" data-view="adopciones"><svg class="pawid-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 6l-1.1-1.2a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-9.4a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Adopciones</span></button><button class="nav-link" type="button" data-view="hogares"><svg class="pawid-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg><span>Hogares Temporales</span></button></nav><div class="topbar-actions"><div class="pawid-notifications"><button class="pawid-notifications-toggle" type="button" aria-label="Novedades de la comunidad" aria-expanded="false" aria-controls="pawid-notifications-panel"><svg class="pawid-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4M12 2v1"/></svg><span class="pawid-notification-dot" hidden></span></button><div id="pawid-notifications-panel" class="pawid-notifications-panel" hidden><h2>Novedades de la comunidad</h2><p class="pawid-notifications-summary">Consulta las publicaciones disponibles en PawID.</p><a href="/templates/index.html#adopciones">Ver mascotas en adopción</a><a href="/templates/index.html#hogares">Ver hogares temporales</a></div></div><button id="account-button" class="account-button" type="button" aria-label="Cuenta de usuario">♙</button>
 
 
 
@@ -122,15 +69,7 @@
 
 
 
-      </div>
-
-
-
-    </div>
-
-
-
-  </header>
+      </div></div></header>
 
 
 
@@ -154,12 +93,12 @@
           <a class="btn btn-green welcome-guide-link" href="/templates/conocer-mas.html">Conocer más <span aria-hidden="true">→</span></a>
         </div>
         <aside class="welcome-care" aria-labelledby="welcome-care-title">
-          <span class="care-symbol" aria-hidden="true">🐾</span>
-          <h2 id="welcome-care-title">Su bienestar empieza contigo</h2>
+          <span class="care-symbol" aria-hidden="true"><svg class="pawid-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="6" cy="7" rx="2" ry="2.7"/><ellipse cx="12" cy="4.5" rx="2" ry="2.7"/><ellipse cx="18" cy="7" rx="2" ry="2.7"/><ellipse cx="21" cy="12" rx="1.7" ry="2.2"/><path d="M6.5 16c-3 5 2 6 5.5 4 3.5 2 8.5 1 5.5-4L15 12c-1.5-2-4.5-2-6 0Z"/></svg></span>
+          <h2 id="welcome-care-title">Su bienestar comienza con tu cuidado</h2>
           <ul>
-            <li><span aria-hidden="true">01</span><div><strong>Cuida cada día</strong><p>Alimentación, agua, compañía y un entorno seguro.</p></div></li>
-            <li><span aria-hidden="true">02</span><div><strong>Identifica y registra</strong><p>Su identidad y tus datos ayudan a vincularlos.</p></div></li>
-            <li><span aria-hidden="true">03</span><div><strong>Convive con respeto</strong><p>Buen trato y cuidado de los espacios compartidos.</p></div></li>
+            <li><span aria-hidden="true">01</span><div><strong>Cuidados cotidianos</strong><p>Ofrécele alimentación adecuada, agua fresca, compañía y un entorno seguro.</p></div></li>
+            <li><span aria-hidden="true">02</span><div><strong>Identificación y registro</strong><p>Mantén su identificación y tus datos de contacto actualizados.</p></div></li>
+            <li><span aria-hidden="true">03</span><div><strong>Convivencia respetuosa</strong><p>Promueve el buen trato y el cuidado de los espacios que compartimos.</p></div></li>
           </ul>
         </aside>
       </div>
@@ -167,66 +106,25 @@
         <div class="pet-guides-heading">
           <span class="eyebrow">INFÓRMATE Y CUIDA</span>
           <h2 id="pet-guides-title">Ser responsable también es estar informado</h2>
-          <p>Conoce la Ley Cholito y descubre cómo inscribir a tu compañero en el Registro Nacional de Mascotas.</p>
+          <p>Artículos y recursos para cuidar, identificar y acompañar a tu mascota.</p>
         </div>
-        <div class="pet-guides-grid">
-          <article class="pet-guide">
-            <div class="guide-poster guide-poster-law">
-              <span class="guide-pill">LEY N.º 21.020 · LEY CHOLITO</span>
-              <h3>Tres ejes de la<br>tenencia responsable</h3>
-              <ol class="guide-pillars">
-                <li><span class="pillar-number">01</span><div><strong>Control de la población animal</strong><p>Infórmate sobre esterilización y evita la reproducción sin planificación.</p></div></li>
-                <li><span class="pillar-number">02</span><div><strong>Identificación y registro</strong><p>Identifica a tu mascota e inscríbela en el registro correspondiente.</p></div></li>
-                <li><span class="pillar-number">03</span><div><strong>Educación de la ciudadanía</strong><p>Promueve el buen trato, los cuidados y la convivencia responsable.</p></div></li>
-              </ol>
-              <div class="guide-pets" aria-hidden="true">🐕 🐈 🐕‍🦺 🐈‍⬛</div>
-              <span class="guide-poster-foot">Su bienestar empieza con tus cuidados.</span>
-            </div>
-            <div class="guide-caption"><span class="guide-category">TENENCIA RESPONSABLE</span><h3>Una ley para protegerlos</h3><p>Alimentación, atención veterinaria, buen trato y cuidado del entorno forman parte de una tenencia responsable.</p><a href="https://www.chileatiende.gob.cl/fichas/51436-ley-de-tenencia-responsable-de-mascotas-y-animales-de-compania-ley-cholito" target="_blank" rel="noopener noreferrer">Conocer la Ley Cholito <span aria-hidden="true">↗</span><span class="guide-sr"> (abre otra pestaña)</span></a><small>Fuente: ChileAtiende · Ley N.º 21.020</small></div>
-          </article>
-          <article class="pet-guide">
-            <div class="guide-poster guide-poster-register">
-              <span class="guide-pill">IDENTIFICACIÓN Y REGISTRO</span>
-              <h3><span>Registro Nacional</span><br><span>de Mascotas</span></h3>
-              <p class="register-intro">Un paso importante para cuidar a perros y gatos y vincularlos con su responsable.</p>
-              <div class="register-animals" aria-hidden="true"><span>🐈</span><span>🐕</span></div>
-              <div class="register-steps"><div><b>1</b><span>Identifica<br>a tu mascota</span></div><div><b>2</b><span>Reúne sus<br>antecedentes</span></div><div><b>3</b><span>Solicita<br>su inscripción</span></div></div>
-              <span class="guide-poster-foot">Consulta los requisitos en el sitio oficial.</span>
-            </div>
-            <div class="guide-caption"><span class="guide-category">REGISTRO NACIONAL</span><h3>Su identidad, tu responsabilidad</h3><p>Revisa los documentos necesarios y las opciones de inscripción en línea o a través de tu municipalidad.</p><a href="https://registratumascota.cl/" target="_blank" rel="noopener noreferrer">Ir al Registro Nacional <span aria-hidden="true">↗</span><span class="guide-sr"> (abre otra pestaña)</span></a><small>Fuente: Registro Nacional de Mascotas</small></div>
-          </article>
-        </div>
-        <p class="guides-disclaimer">Contenido educativo de PawID basado en fuentes oficiales. Registrar una mascota en PawID es complementario a su inscripción en el Registro Nacional.</p>
+        <p id="home-articles-status" class="home-articles-feedback" role="status">Cargando artículos…</p>
+        <button id="home-articles-retry" class="btn btn-outline" type="button" hidden>Volver a intentar</button>
+        <div id="home-articles" class="pet-guides-grid" aria-live="polite" aria-busy="true"></div>
       </section>
-      <div class="responsible-strip">
-
-
-
-        <div>
-
-
-
-          <span class="eyebrow">TENENCIA RESPONSABLE</span>
-
-
-
-          <h3>Cuidar también es mantener información clara, actualizada y disponible.</h3>
-
-
-
+      <footer class="pawid-site-footer" aria-label="Copyright y creadores de PawID">
+        <div class="pawid-footer-inner">
+          <div class="pawid-footer-heading">
+            <div class="pawid-footer-brand"><img src="/img/logo-pawid.jpg" alt="Logo oficial de PawID" width="54" height="54"><span aria-hidden="true">PawID</span></div>
+            <p class="pawid-footer-copyright">© <span data-footer-year>2026</span> <strong>PawID</strong>. Todos los derechos reservados.</p>
+          </div>
+          <div class="pawid-footer-credits">
+            <p class="pawid-footer-credit-label">Desarrollado por</p>
+            <ul class="pawid-footer-creators" aria-label="Creadores de PawID"><li>Carolina Arancibia</li><li>Lucas Gonzalez</li><li>Matias Herrera</li><li>Cristobal Toro</li></ul>
+          </div>
         </div>
-
-
-
-        <p>Identificación, antecedentes básicos, adopción responsable y apoyo mediante hogares temporales forman parte del alcance definido para el proyecto.</p>
-
-
-
-      </div>
-
-
-
-    </section>
+      </footer>
+</section>
 
 
 
@@ -295,7 +193,7 @@
 
 
 
-            <span class="google-g">G</span>
+            <img class="google-logo" src="/img/google-g.png" width="20" height="20" alt="" aria-hidden="true">
 
 
 
@@ -340,11 +238,11 @@
 
 
 
-          <h1>Crear una nueva cuenta</h1>
+          <h1>Crear cuenta</h1>
 
 
 
-          <p class="auth-subtitle">¿ya estás registrado? <button id="show-login" type="button">inicia</button></p>
+          <p class="auth-subtitle">¿Ya tienes una cuenta? <button id="show-login" type="button">Inicia sesión</button></p>
 
 
 
@@ -428,7 +326,7 @@
 
 
 
-            <span class="eyebrow">PANEL DE ADMINISTRACIÓN</span>
+            <span class="eyebrow">MIS COMPAÑEROS</span>
 
 
 
@@ -436,7 +334,7 @@
 
 
 
-            <p>Consulta y administra los perfiles asociados a tu cuenta.</p>
+            <p>Administra las fichas de tus mascotas asociadas.</p>
 
 
 
@@ -464,7 +362,7 @@
 
 
 
-          <p>El panel usa la misma información almacenada en Supabase.</p>
+          <p>Ingresa a tu cuenta para consultar y actualizar sus fichas.</p>
 
 
 
@@ -505,229 +403,54 @@
 
 
     <section id="view-adopciones" class="view-section">
+      <div class="section-shell notices-shell adoption-shell">
+        <svg class="adoption-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <symbol id="adopt-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+          <symbol id="adopt-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4V4Z"/></symbol>
+          <symbol id="adopt-paw" viewBox="0 0 24 24"><ellipse cx="5" cy="9" rx="2" ry="3"/><ellipse cx="10" cy="5" rx="2" ry="3"/><ellipse cx="16" cy="6" rx="2" ry="3"/><ellipse cx="20" cy="11" rx="2" ry="3"/><path d="M7 17c0-3 3-6 5-6s6 4 6 7c0 4-4 2-6 2s-5 2-5-3Z"/></symbol>
+          <symbol id="adopt-dog" viewBox="0 0 24 24"><path d="m7 6-4-2-1 8 5 1m10-7 4-2 1 8-5 1M7 6h10v10a5 5 0 0 1-10 0V6Z"/><path d="M9 11h.1M15 11h.1M10 16l2 1 2-1m-2 1v3"/></symbol>
+          <symbol id="adopt-cat" viewBox="0 0 24 24"><path d="m5 10-1-7 6 4h4l6-4-1 7a8 8 0 1 1-14 0ZM8 13h.1M16 13h.1m-5 3 1 1 1-1M2 15l5 1m-5 3 5-1m15-3-5 1m5 3-5-1"/></symbol>
+          <symbol id="adopt-search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+          <symbol id="adopt-sliders" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M7 3v6m6 0v6m-6 0v6"/></symbol>
+          <symbol id="adopt-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+        </svg>
 
+        <header class="adoption-hero" aria-labelledby="adoption-intro-title">
+          <div class="adoption-hero-copy">
+            <p class="adoption-eyebrow">ENCUENTRA A TU NUEVO COMPAÑERO</p>
+            <h1 id="adoption-intro-title">Un nuevo hogar, una nueva historia.</h1>
+            <p>Descubre mascotas que están esperando una segunda oportunidad y un hogar lleno de cariño.</p>
+            <span class="adoption-hero-note"><svg class="adoption-icon" aria-hidden="true"><use href="#adopt-heart"/></svg> Adoptar es transformar una vida.</span>
+          </div>
+          <div class="adoption-hero-media"><img id="adoption-hero-image" loading="lazy" src="/img/adopciones-companeros.webp" width="1254" height="1254" alt="Un perro y un gato juntos, rodeados de plantas" decoding="async"></div>
+        </header>
 
-
-      <div class="section-shell notices-shell">
-
-
-
-        <div class="section-heading centered-heading">
-
-
-
-          <span class="eyebrow">PUBLICACIONES</span>
-
-
-
-          <h1>Avisos de Adopción</h1>
-
-
-
-          <p>Busca mascotas disponibles y contacta a la persona responsable de la publicación.</p>
-
-
-
-        </div>
-
-
-
-        <div class="toolbar">
-
-
-
+        <section class="toolbar adoption-discovery" aria-labelledby="adoption-filters-title">
+          <h2 id="adoption-filters-title"><svg class="adoption-icon" aria-hidden="true"><use href="#adopt-sliders"/></svg> Encuentra a tu compañero ideal</h2>
           <div class="filter-row adoption-filters">
-
-
-
-            <label class="filter-search">
-
-
-
-              Buscar
-
-
-
-              <div class="filter-search-box">
-
-
-
-                <input id="adoption-search" type="search" placeholder="Nombre, raza...">
-
-
-
-                <span aria-hidden="true">⌕</span>
-
-
-
-              </div>
-
-
-
-            </label>
-
-
-
-            <label>Especie
-
-
-
-              <select id="adoption-species-filter">
-
-
-
-                <option value="">Todas</option>
-
-
-
-                <option value="perro">Perro</option>
-
-
-
-                <option value="gato">Gato</option>
-
-
-
-                <option value="conejo">Conejo</option>
-
-
-
-                <option value="hámster">Hámster</option>
-
-
-
-                <option value="cobayo">Cobayo</option>
-
-
-
-                <option value="hurón">Hurón</option>
-
-
-
-                <option value="erizo africano">Erizo africano</option>
-
-
-
-                <option value="ave">Ave</option>
-
-
-
-                <option value="reptil">Reptil</option>
-
-
-
-                <option value="pez">Pez</option>
-
-
-
-                <option value="otro">Otro</option>
-
-
-
-              </select>
-
-
-
-            </label>
-
-
-
-            <label>Raza
-
-
-
-              <input id="adoption-breed-filter" type="search" placeholder="Ej. Mestizo">
-
-
-
-            </label>
-
-
-
-            <label>Tamaño
-
-
-
-              <select id="adoption-size-filter">
-
-
-
-                <option value="">Todos</option>
-
-
-
-                <option value="pequeño">Pequeño</option>
-
-
-
-                <option value="mediano">Mediano</option>
-
-
-
-                <option value="grande">Grande</option>
-
-
-
-              </select>
-
-
-
-            </label>
-
-
-
-            <label>Región
-
-              <select id="adoption-region-filter">
-
-                <option value="">Todas las regiones</option>
-
-              </select>
-
-            </label>
-
-
-
-            <label>Comuna
-
-              <select id="adoption-comuna-filter" disabled>
-
-                <option value="">Todas las comunas</option>
-
-              </select>
-
-            </label>
-
-
-
+            <label class="filter-search adoption-search-wide"><span class="adoption-visually-hidden">Buscar mascota</span><span class="filter-search-box"><input id="adoption-search" type="search" placeholder="Buscar por nombre o raza…" autocomplete="off"><span aria-hidden="true"><svg class="adoption-icon"><use href="#adopt-search-icon"/></svg></span></span></label>
+            <div class="adoption-species-tabs" role="group" aria-label="Filtrar por especie">
+              <button type="button" data-adoption-category="todos" aria-pressed="true"><svg class="adoption-icon" aria-hidden="true"><use href="#adopt-paw"/></svg> Todos</button>
+              <button type="button" data-adoption-category="perro" aria-pressed="false"><svg class="adoption-icon" aria-hidden="true"><use href="#adopt-dog"/></svg> Perros</button>
+              <button type="button" data-adoption-category="gato" aria-pressed="false"><svg class="adoption-icon" aria-hidden="true"><use href="#adopt-cat"/></svg> Gatos</button>
+              <button type="button" data-adoption-category="otros" aria-pressed="false"><svg class="adoption-icon" aria-hidden="true"><use href="#adopt-paw"/></svg> Otros</button>
+            </div>
+            <label id="adoption-specific-species" class="adoption-specific-species" hidden>Especie específica<select id="adoption-species-filter"><option value="">Todas las otras especies</option><option value="perro" hidden>Perro</option><option value="gato" hidden>Gato</option><option value="conejo">Conejo</option><option value="hámster">Hámster</option><option value="cobayo">Cobayo</option><option value="hurón">Hurón</option><option value="erizo africano">Erizo africano</option><option value="ave">Ave</option><option value="reptil">Reptil</option><option value="pez">Pez</option><option value="otro">Otro</option></select></label>
+            <label>Región<select id="adoption-region-filter"><option value="">Seleccionar</option></select></label>
+            <label>Comuna<select id="adoption-comuna-filter" disabled><option value="">Seleccionar</option></select></label>
+            <label>Tamaño<select id="adoption-size-filter"><option value="">Seleccionar</option><option value="pequeño">Pequeño</option><option value="mediano">Mediano</option><option value="grande">Grande</option></select></label>
+            <label>Raza<input id="adoption-breed-filter" type="search" list="adoption-breed-options" placeholder="Seleccionar" autocomplete="off"><datalist id="adoption-breed-options"></datalist></label>
+            <div class="adoption-filter-actions"><button id="adoption-clear-filters" type="button">Limpiar filtros</button><button id="adoption-apply-filters" class="btn btn-green" type="button">Buscar</button></div>
           </div>
+        </section>
 
-
-
-          <div class="toolbar-actions">
-            <button id="adoption-show-all" class="btn btn-outline publication-scope-btn active" type="button">Todas</button>
-            <button id="adoption-show-mine" class="btn btn-outline publication-scope-btn" type="button" hidden>Mis publicaciones</button>
-            <button id="new-adoption" class="btn btn-coral" type="button" hidden>Publicar mascota</button>
-          </div>
-
-
-
-        </div>
-
-
-
+        <div id="adoption-owner-controls" class="adoption-owner-controls" hidden><div class="toolbar-actions" role="group" aria-label="Publicaciones de la comunidad o propias"><button id="adoption-show-all" class="btn btn-outline publication-scope-btn active" type="button">Todas</button><button id="adoption-show-mine" class="btn btn-outline publication-scope-btn" type="button" hidden>Mis publicaciones</button></div><button id="new-adoption" class="btn btn-coral" type="button" hidden>Publicar mascota</button></div>
+        <div class="adoption-list-header"><div><h2 id="adoption-results-title" tabindex="-1">Mascotas en adopción</h2><p id="adoption-result-count" aria-live="polite">Consultando compañeros disponibles…</p></div><label class="adoption-sort"><span class="adoption-visually-hidden">Ordenar mascotas</span><select id="adoption-sort"><option value="recent">Más recientes</option><option value="oldest">Más antiguas</option><option value="name">Nombre: A a Z</option></select></label></div>
         <button id="import-browser-data" class="btn btn-outline" type="button" hidden>Importar datos de este navegador</button>
-          <p id="adoption-status-message" class="form-message" role="status" hidden></p>
+        <p id="adoption-status-message" class="form-message" role="status" hidden></p>
         <div id="adoption-list" class="adoption-grid"></div>
-
-
-
       </div>
-
-
-
     </section>
-
 
 
     <!-- HOGARES TEMPORALES -->
@@ -738,31 +461,16 @@
 
 
 
-      <div class="section-shell notices-shell">
+      <div class="section-shell notices-shell homes-shell">
 
 
 
-        <div class="section-heading centered-heading">
+        <div class="section-heading home-banner"><div class="home-banner-copy"><span class="eyebrow"><svg class="pawid-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg>Apoyo Temporal</span><h1>Hogares Temporales</h1><p>Consulta publicaciones disponibles y filtra según ubicación, especie y tamaño aceptado.<br>Tu hogar puede ser un gran apoyo mientras encuentran su familia definitiva.&nbsp;<span aria-hidden="true">💚</span></p></div><div class="home-banner-art" aria-hidden="true"><img loading="lazy" decoding="async" src="/img/hogares-companeros.webp" alt="" width="1774" height="900"></div></div>
 
 
 
-          <span class="eyebrow">APOYO TEMPORAL</span>
-
-
-
-          <h1>Hogares Temporales</h1>
-
-
-
-          <p>Consulta publicaciones disponibles y filtra según ubicación, especie y tamaño aceptado.</p>
-
-
-
-        </div>
-
-
-
-        <div class="toolbar">
+        <div class="toolbar" aria-labelledby="home-filters-title">
+          <h2 id="home-filters-title"><svg class="pawid-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#adopt-sliders"/></svg>Encuentra un hogar temporal ideal</h2>
 
 
 
@@ -918,23 +626,19 @@
 
 
 
-          </div>
+            <div class="home-filter-actions"><button id="home-clear-filters" type="button">Limpiar filtros</button><button id="home-apply-filters" class="btn btn-green" type="button">Buscar</button></div>
 
-
-
-          <div class="toolbar-actions">
-            <button id="home-show-all" class="btn btn-outline publication-scope-btn active" type="button">Todos</button>
-            <button id="home-show-mine" class="btn btn-outline publication-scope-btn" type="button">Mis publicaciones</button>
-            <button id="new-home" class="btn btn-coral" type="button">Ofrecer hogar temporal</button>
           </div>
 
 
 
         </div>
-
-
-
-        <p id="home-status-message" class="form-message" role="status" hidden></p>
+        <div class="home-owner-controls"><div class="toolbar-actions" role="group" aria-label="Publicaciones de hogares temporales">
+          <button id="home-show-all" class="btn btn-outline publication-scope-btn active" type="button">Todos</button>
+          <button id="home-show-mine" class="btn btn-outline publication-scope-btn" type="button">Mis publicaciones</button>
+        </div><button id="new-home" class="btn btn-coral" type="button">Ofrecer hogar temporal</button></div>
+        <div class="homes-list-heading"><h2 id="home-results-title" tabindex="-1"><svg class="pawid-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></svg>Publicaciones actualizadas</h2><label class="home-sort"><span class="guide-sr">Ordenar hogares temporales</span><select id="home-sort"><option value="recent">Más recientes</option><option value="oldest">Más antiguos</option><option value="name">Nombre A–Z</option></select></label></div>
+<p id="home-status-message" class="form-message" role="status" hidden></p>
           <div id="temporary-home-list" class="temporary-grid"></div>
 
 
@@ -992,12 +696,12 @@
 
           <p id="publication-pet-message" class="form-message" hidden></p>
 
-          <div id="publication-pet-preview" hidden style="margin-top:10px; padding:12px; border:1px solid #e7e1dc; border-radius:10px; background:#faf8f6;">
+          <div id="publication-pet-preview" hidden style="margin-top:10px; padding:12px; border:1px solid var(--line); border-radius:10px; background:var(--surface);">
             <div style="display:flex; gap:12px; align-items:center;">
-              <div id="publication-pet-photo-wrap" style="width:72px; height:72px; border-radius:10px; overflow:hidden; background:#efeded; display:grid; place-items:center; font-size:30px;">🐾</div>
+              <div id="publication-pet-photo-wrap" style="width:72px; height:72px; border-radius:10px; overflow:hidden; background:var(--soft); display:grid; place-items:center; font-size:30px;">🐾</div>
               <div>
                 <strong id="publication-pet-preview-name">Mascota</strong>
-                <div id="publication-pet-preview-info" style="margin-top:4px; color:#777; font-size:12px;"></div>
+                <div id="publication-pet-preview-info" style="margin-top:4px; color:var(--muted); font-size:12px;"></div>
               </div>
             </div>
           </div>
@@ -1605,18 +1309,22 @@
 
 
   <script src="/js/config.js?v=15"></script>
-  <script src="/js/photos.js?v=12"></script>
+  <script src="/js/photos.js?v=13"></script>
   <script src="/js/store-legacy.js?v=1"></script>
-  <script src="/js/store.js?v=18"></script>
+  <script src="/js/store.js?v=19"></script>
   <script src="/js/account-security-live.js?v=2"></script>
   <script src="/js/admin-entry.js?v=1"></script>
-  <script src="/js/app.js?v=26"></script>
+  <script src="/js/app.js?v=31"></script>
+  <script src="/js/adopciones-ui.js?v=2"></script>
 
 
   <script src="/js/google-auth.js?v=16"></script>
 
 
 
+  <script src="/js/referencia-pawid.js?v=2"></script>
+  <script src="/js/footer.js?v=2"></script>
+  <script src="/js/articulos-sitio.js?v=2"></script>
 </body>
 
 

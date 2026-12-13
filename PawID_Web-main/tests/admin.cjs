@@ -21,6 +21,27 @@ const actions = ['dashboard', 'listar_usuarios', 'listar_mascotas', 'listar_adop
   'eliminar_adopcion', 'listar_hogares', 'eliminar_hogar', 'listar_articulos',
   'crear_articulo', 'editar_articulo', 'eliminar_articulo'];
 
+test('Crear artículo valida y normaliza su enlace real sin aceptar claves de presentación', async()=>{
+  const {call}=await setup();
+  const result=await call({action:'crear_articulo',articulo:{titulo:'Registro',contenido:'Información',url_fuente:'https://registratumascota.cl',publicado:true}});
+  assert.equal(result.status,201);assert.equal(result.body.articulo.url_fuente,'https://registratumascota.cl/');assert.equal(result.body.articulo.clave,null);
+  const rejected=await call({action:'crear_articulo',articulo:{titulo:'Prueba',contenido:'Texto',clave:'ley-cholito'}});
+  assert.equal(rejected.status,400);
+});
+test('Editar un enlace conserva la identidad de la tarjeta original y permite retirarlo',async()=>{
+  const {call,state}=await setup();state.rows.articulos_sitio[0].clave='ley-cholito';
+  const result=await call({action:'editar_articulo',id:ARTICLE_ID,articulo:{url_fuente:'https://registratumascota.cl/preguntas_frecuentes.xhtml'}});
+  assert.equal(result.status,200);assert.equal(result.body.articulo.clave,'ley-cholito');
+  assert.equal(state.rows.articulos_sitio[0].url_fuente,'https://registratumascota.cl/preguntas_frecuentes.xhtml');
+  assert.equal((await call({action:'editar_articulo',id:ARTICLE_ID,articulo:{url_fuente:null}})).body.articulo.url_fuente,null);
+});
+test('Los enlaces inseguros de artículo no llegan a INSERT ni UPDATE',async()=>{
+  for(const value of ['javascript:alert(1)','data:text/html,prueba','/relativo','https://u:p@ejemplo.cl/',{},'https://ejemplo.cl/'+ 'a'.repeat(2048)]){
+    const {call,state}=await setup();const result=await call({action:'crear_articulo',articulo:{titulo:'Prueba',contenido:'Texto',url_fuente:value}});
+    assert.equal(result.status,400);assert.ok(!state.queries.some(query=>query.mode==='insert'||query.mode==='update'));
+  }
+});
+
 function fixture() {
   const leaks = {password: SECRET, password_hash: SECRET, token: SECRET, recovery_code: SECRET};
   const created_at = '2026-01-01T00:00:00Z';

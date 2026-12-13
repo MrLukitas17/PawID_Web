@@ -1,0 +1,36 @@
+/* Pie de Inicio: marca oficial, fondo claro con ondas y créditos del equipo. */
+.pawid-visual .pawid-site-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 0;
+  width: 100%;
+  color: #456364;
+  background: linear-gradient(115deg, #f0fbf7 0%, #fff 48%, #effaf6 100%);
+  border-top: 1px solid #e3f1eb;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.pawid-site-footer::after { content: ''; position: absolute; z-index: 0; inset: auto 0 0; height: 86px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 110' preserveAspectRatio='none'%3E%3Cpath d='M0 12C220 28 350 100 640 100S1110 82 1440 20V110H0Z' fill='%23d5f0e8' fill-opacity='.65'/%3E%3Cpath d='M0 72C300 34 430 110 770 108S1180 76 1440 58V110H0Z' fill='%23eaf8f3' fill-opacity='.7'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat; pointer-events: none; }
+.pawid-footer-inner { position: relative; z-index: 1; width: min(var(--pawid-content-width, 960px), calc(100% - 40px)); margin: 0 auto; padding: 28px 0 48px; }
+.pawid-footer-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.pawid-footer-brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; color: #00585c; }
+.pawid-footer-brand img { display: block; width: 54px; height: 54px; object-fit: contain; border: 1px solid #d6eae3; border-radius: 50%; background: #fff; box-shadow: 0 3px 10px #125d5810; }
+.pawid-footer-brand span { font-size: 30px; line-height: 1.2; font-weight: 900; letter-spacing: -.025em; }
+.pawid-footer-copyright { margin: 0; color: #456364; font-size: 15px; }
+.pawid-footer-copyright strong { color: #214a50; font-weight: 700; }
+.pawid-footer-credits { margin-top: 24px; padding-top: 20px; border-top: 1px solid #c2e3da; text-align: center; }
+.pawid-footer-credit-label { margin: 0 0 12px; font-size: 15px; color: #456364; }
+.pawid-footer-creators { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 0; list-style: none; margin: 0; padding: 0; }
+.pawid-footer-creators li { color: #00585c; font-size: 16px; font-weight: 800; line-height: 1.6; white-space: nowrap; }
+.pawid-footer-creators li:not(:last-child)::after { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #83cfc1; margin: 0 18px; vertical-align: middle; }
+@media (max-width: 620px) {
+.pawid-footer-inner { padding: 24px 0 36px; }
+  .pawid-footer-heading { flex-direction: column; gap: 16px; }
+  .pawid-footer-copyright { text-align: center; font-size: 14px; }
+  .pawid-footer-credits { margin-top: 22px; padding-top: 20px; }
+  .pawid-footer-creators { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px 12px; }
+  .pawid-footer-creators li { white-space: normal; font-size: 14px; }
+  .pawid-footer-creators li:not(:last-child)::after { display: none; }
+}
+@media (max-width: 360px) { .pawid-footer-creators { grid-template-columns: minmax(0,1fr); } }

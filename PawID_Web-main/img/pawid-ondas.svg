@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="960" viewBox="0 0 1680 960" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f5fcf9"/><stop offset=".3" stop-color="#fff"/><stop offset=".76" stop-color="#fff"/><stop offset="1" stop-color="#f9fffc"/></linearGradient>
+    <linearGradient id="wave" x2="1" y2="1"><stop stop-color="#72dbbe" stop-opacity=".35"/><stop offset=".55" stop-color="#a1e8d3" stop-opacity=".3"/><stop offset="1" stop-color="#65d2b8" stop-opacity=".27"/></linearGradient>
+    <g id="paw" fill="#6dcbb2"><ellipse cx="22" cy="28" rx="13" ry="17" transform="rotate(-24 22 28)"/><ellipse cx="48" cy="15" rx="13" ry="18" transform="rotate(-7 48 15)"/><ellipse cx="77" cy="20" rx="13" ry="18" transform="rotate(15 77 20)"/><ellipse cx="98" cy="43" rx="12" ry="17" transform="rotate(27 98 43)"/><path d="M29 79c-9-14 7-42 25-43 16-1 38 19 37 36-1 17-19 10-32 12-12 2-22 10-30-5Z"/></g>
+  </defs>
+  <rect width="1680" height="960" fill="url(#sky)"/>
+  <path d="M0 185c105-47 146 86 271 41S489 72 669 93 896 28 1021 69s198 112 325 50S1574 37 1680 93V0H0Z" fill="url(#wave)" opacity=".55"/>
+  <path d="M0 291c132-83 224 22 244 151s54 150 144 196C221 600 144 536 0 582Z" fill="url(#wave)"/>
+  <path d="M1680 163c-117-48-189 10-235 91s-34 159-132 205c144-25 219-106 367-82Z" fill="url(#wave)"/>
+  <path d="M0 699c139-27 196 183 370 159s208-67 360 31 241 37 345 71H0Z" fill="url(#wave)"/>
+  <path d="M1680 752c-123-47-190 64-316 81s-158-11-251 49-212 49-281 78h848Z" fill="url(#wave)"/>
+  <g opacity=".28"><use href="#paw" transform="translate(80 120) rotate(-12 55 45)"/><use href="#paw" transform="translate(1530 405) rotate(12 55 45)"/><use href="#paw" transform="translate(45 810) scale(.85) rotate(-9 55 45)"/></g>
+</svg>

@@ -120,13 +120,17 @@ setTimeout(async () => {
     check($('#admin-article-dialog').open && !$('#admin-article-published').checked, 'Crear artículo abre un borrador vacío');
     $('#admin-article-name').value = 'Artículo de prueba local';
     $('#admin-article-content').value = 'Contenido de prueba, sin modificar datos reales.';
+    $('#admin-article-source').value = 'https://registratumascota.cl/';
+    $('#admin-article-source').dispatchEvent(new Event('input', {bubbles:true}));
     $('#admin-article-image').value = 'https://example.invalid/imagen.jpg';
     $('#admin-article-published').checked = true; submit('#admin-article-form');
     await until(() => !$('#admin-article-dialog').open && $('#admin-loading').hidden);
     const created = adminTest.articles.find(row => row.titulo === 'Artículo de prueba local');
     check(created?.publicado && created.imagen_url === 'https://example.invalid/imagen.jpg', 'Crear artículo envía título, contenido, imagen y estado');
+    check(created.url_fuente === 'https://registratumascota.cl/', 'Crear artículo guarda el enlace HTTP o HTTPS para el inicio');
     $('#admin-records [data-action="edit"]').click();
     check($('#admin-article-name').value === created.titulo && $('#admin-article-published').checked, 'Editar carga los datos completos del artículo');
+    check($('#admin-article-source').value === created.url_fuente && $('#admin-article-link-preview').href === created.url_fuente, 'Editar recupera el enlace y permite revisarlo');
     $('#admin-article-name').value = 'Artículo revisado'; $('#admin-article-published').checked = false;
     $('#admin-article-image').value = ''; submit('#admin-article-form');
     await until(() => !$('#admin-article-dialog').open && $('#admin-loading').hidden);

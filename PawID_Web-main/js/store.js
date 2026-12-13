@@ -6,16 +6,29 @@
     const storage=options.storage||root.localStorage;
     const legacy=root.PawLegacyStore?.create(client,options);
     let remote=null, probing=null;
+    const reads=new Map(), readActions=new Set(['list-pets','list','list-homes']);
     const readUser=()=>{try{return JSON.parse(storage.getItem('pawid_user')||'null');}catch{return null;}};
     function setUser(value){const clean={};for(const key of PROFILE.split(','))if(value[key]!==undefined)clean[key]=value[key];storage.setItem('pawid_user',JSON.stringify(clean));return clean;}
-    async function request(action,extra={}) {
+    function request(action,extra={}) {
+      if(!readActions.has(action)||Object.keys(extra).length){
+        reads.clear();
+        return performRequest(action,extra).finally(()=>reads.clear());
+      }
+      const key=(storage.getItem(SESSION)||'')+':'+action;
+      if(!reads.has(key)){
+        const work=performRequest(action,extra).finally(()=>{if(reads.get(key)===work)reads.delete(key);});
+        reads.set(key,work);
+      }
+      return reads.get(key);
+    }
+    async function performRequest(action,extra={}) {
       const token=storage.getItem(SESSION);
       const {data,error}=await client.functions.invoke('pawid-api',{body:{...extra,action},headers:token?{'x-pawid-session':token}:{}});
       if(error || !data?.ok){
         let details=data;const status=error?.context?.status||0;
         if(!details && error?.context?.json)try{details=await error.context.json();}catch{}
         const message=status===404?'Falta desplegar pawid-api en Supabase. Las publicaciones no se guardarán solo en este navegador.':details?.message||'No se pudo conectar con Supabase. Revisa la conexión y la configuración de pawid-api.';
-        if(status===401 && action!=='login'){storage.removeItem(SESSION);storage.removeItem('pawid_user');}
+        if(status===401 && action!=='login' && token===storage.getItem(SESSION)){storage.removeItem(SESSION);storage.removeItem('pawid_user');}
         throw Object.assign(new Error(message),{status});
       }
       return data;
@@ -40,7 +53,7 @@
       ready,request,setUser,user:()=>remote===true&&!storage.getItem(SESSION)?null:readUser(),
       hasSession:()=>remote===true?!!storage.getItem(SESSION):!!readUser(),ensureSession,
       async login(email,password,provider){return login(email,password,provider);},
-      clear(){storage.removeItem(SESSION);storage.removeItem('pawid_user');},
+      clear(){reads.clear();storage.removeItem(SESSION);storage.removeItem('pawid_user');},
       async logout(){try{if(await ready() && storage.getItem(SESSION))await request('logout');}finally{storage.removeItem(SESSION);storage.removeItem('pawid_user');}},
       async register(profile,password){
         if(await ready())return request('register',{profile,password});
@@ -55,6 +68,7 @@
       async savePet(id,update){return petAction('save-pet',{id,update},()=>legacy.savePet(id,update));},
       async deletePet(id){return petAction('delete-pet',{id},()=>legacy.deletePet(id));},
       async uploadPhoto(file){
+        if(root.PawPhotos?.prepareUpload)file=await root.PawPhotos.prepareUpload(file);
         if(!await ready())return legacy.uploadPhoto(file);
         const prepared=await request('prepare-photo-upload',{name:file.name,type:file.type,size:file.size});
         const {error}=await client.storage.from(prepared.bucket).uploadToSignedUrl(prepared.path,prepared.token,file);
